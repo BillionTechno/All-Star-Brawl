@@ -24,6 +24,11 @@ function normal(p,n,prev){
  if(type==='震退')a.force=780
  p.skill=.95;p.title=name;beep(460,.15)
  }
+ if(seq.length===3){
+ const [impact,frames]=arcade[p.hero.id].clips[n===3?'jjj':'kkk']
+ const tip=frames[impact][9]
+ if(tip!=null)a.reach=tip*p.hero.zoom+32
+ }
  return a
 }
 function action(p,n,low=false,axis=0,slot=0){
@@ -102,7 +107,7 @@ function hit(p,q,a,x,y){
  }
  if(q.attack?.holding){p.caught=null;p.spin=0;p.stun=.12}
  const ult=a.n===7,final=ult&&a.step===a.count-1
- const low=a.crouch&&a.n===4||p.hero.id===3&&(a.n===9||a.n===12)
+ const low=a.crouch&&a.n===4
  const block=q.guard&&!a.crush&&(a.airAttack?!q.crouch:!low||q.crouch>0)
  const defended=q.guard
  if(!block){q.guard=false;q.crouch=0;q.jumpV=q.jumpSpeed=0}
@@ -134,7 +139,7 @@ function hit(p,q,a,x,y){
  if(!block)q.stun=Math.max(q.stun,.29)
  }
  if(!block&&ult&&!final){
- const next=a.frames.find(f=>f[8]===a.step+1)
+ const next=a.frames.find(f=>f[8]===a.step+1)??(a.shot&&a.frames[a.shot[0]])
  if(next)q.stun=Math.max(q.stun,next[6]*a.end/a.duration-a.t+.07)
  }
  if(!block&&a.capture&&a.step<a.count-1){

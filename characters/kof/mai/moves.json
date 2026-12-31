@@ -47,22 +47,17 @@
     "count": 2
   },
   "u": {
-    "name": "花蝶扇",
+    "name": "必杀忍蜂",
     "damage": 14,
-    "end": 0.32,
-    "shot": [
-      8,
-      92,
-      68,
-      15
-    ],
+    "end": 0.72,
     "count": 1
   },
   "i": {
-    "name": "乱花蝶",
+    "name": "飞翔龙炎阵",
     "damage": 19,
-    "end": 1.04,
-    "count": 3
+    "end": 0.77,
+    "count": 2,
+    "lift": 525
   },
   "o": {
     "name": "超必杀忍蜂",
@@ -119,56 +114,56 @@
     "count": 1
   },
   "front": {
-    "name": "花扇焰舞",
+    "name": "水鸟之舞",
     "damage": 31,
-    "end": 1.48,
+    "end": 0.94,
     "combo": true,
-    "count": 4
+    "count": 2
   },
   "max": {
     "name": "炎舞·忍蜂连袭",
     "damage": 44,
-    "end": 2.12,
+    "end": 1.74,
     "combo": true,
+    "count": 7,
     "capture": true,
-    "lockAfter": 12,
-    "count": 8
+    "lockAfter": 9
   },
   "rear": {
     "name": "飞燕蝶扇",
     "damage": 31,
-    "end": 1.08,
+    "end": 1.05,
     "combo": true,
     "force": 470,
+    "count": 2,
     "shot": [
-      19,
+      23,
       92,
       68,
       15
-    ],
-    "count": 2
+    ]
   },
   "maxFront": {
     "name": "乱蝶·焰扇",
     "damage": 44,
-    "end": 1.85,
+    "end": 1.55,
     "combo": true,
     "force": 620,
+    "count": 5,
     "shot": [
-      50,
+      37,
       92,
       68,
       15
-    ],
-    "count": 5
+    ]
   },
   "maxBack": {
     "name": "落樱旋舞",
     "damage": 45,
-    "end": 1.58,
+    "end": 1.64,
     "combo": true,
     "crush": true,
     "force": 355,
-    "count": 5
+    "count": 4
   }
 }

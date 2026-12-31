@@ -16,16 +16,16 @@
     "count": 1
   },
   "fJ": {
-    "name": "三节棍",
+    "name": "火龙追击棍",
     "damage": 12,
-    "end": 0.65,
+    "end": 0.57,
     "count": 1
   },
   "fK": {
-    "name": "旋风棍",
+    "name": "棒高跳蹴",
     "damage": 16,
-    "end": 0.85,
-    "count": 5
+    "end": 0.64,
+    "count": 1
   },
   "dJ": {
     "name": "火炎三节棍",
@@ -47,10 +47,10 @@
     "count": 4
   },
   "i": {
-    "name": "旋风棍",
+    "name": "强袭飞翔棍",
     "damage": 18,
-    "end": 1.02,
-    "count": 6
+    "end": 0.87,
+    "count": 1
   },
   "o": {
     "name": "超火炎旋风棍",
@@ -120,7 +120,7 @@
     "count": 12
   },
   "rear": {
-    "name": "伏地炎蛇棍",
+    "name": "伏地双龙棍",
     "damage": 33,
     "end": 1.28,
     "combo": true,
@@ -128,20 +128,20 @@
     "count": 3
   },
   "maxFront": {
-    "name": "穿云炎枪",
+    "name": "旋风·穿云棍",
     "damage": 44,
-    "end": 1.83,
+    "end": 1.53,
     "combo": true,
     "force": 745,
-    "count": 7
+    "count": 6
   },
   "maxBack": {
-    "name": "飞轮碎岩棍",
+    "name": "旋元杀棍",
     "damage": 46,
-    "end": 1.75,
+    "end": 1.24,
     "combo": true,
     "crush": true,
     "force": 385,
-    "count": 8
+    "count": 4
   }
 }

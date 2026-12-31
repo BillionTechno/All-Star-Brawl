@@ -16,13 +16,13 @@
     "count": 1
   },
   "fJ": {
-    "name": "葵花",
+    "name": "外式·梦弹",
     "damage": 14,
     "end": 0.59,
     "count": 2
   },
   "fK": {
-    "name": "上段踢",
+    "name": "外式·轰斧阴·死神",
     "damage": 14,
     "end": 0.62,
     "crush": true,
@@ -48,22 +48,18 @@
     "count": 2
   },
   "u": {
-    "name": "暗拂",
+    "name": "葵花",
     "damage": 14,
-    "end": 0.63,
-    "shot": [
-      5,
-      77,
-      15,
-      14
-    ],
-    "count": 1
+    "end": 0.82,
+    "count": 3
   },
   "i": {
     "name": "琴月阴",
     "damage": 19,
     "end": 1,
-    "count": 3
+    "count": 3,
+    "capture": true,
+    "lockAfter": 5
   },
   "o": {
     "name": "八稚女",
@@ -145,9 +141,9 @@
     "count": 1
   },
   "rear": {
-    "name": "葵花·鬼焰",
+    "name": "影舞·鬼焰",
     "damage": 33,
-    "end": 1.44,
+    "end": 1.12,
     "combo": true,
     "force": 445,
     "count": 4
@@ -157,9 +153,9 @@
     "damage": 45,
     "end": 2.02,
     "combo": true,
-    "capture": true,
     "force": 685,
-    "lockAfter": 10,
-    "count": 6
+    "count": 6,
+    "capture": true,
+    "lockAfter": 4
   }
 }

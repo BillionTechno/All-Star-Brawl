@@ -53,10 +53,10 @@ async function run(channel,input){
  await p.waitForFunction(()=>phase==='play')
  assert.deepEqual(await p.evaluate(()=>[stage,...picks]),[4,0,1])
  await press('r','j');await p.waitForFunction(()=>fighters[1].hp<100)
- for(const id of [6,7,8,12,13,14]){
+ for(const id of [0,1,2,3,4,5,6,7,8,12,13,14]){
  await p.evaluate(()=>reset());await ready()
  await p.evaluate(id=>{
- choose(0,id);choose(1,0);confirmChoice();confirmChoice();start()
+ choose(0,id);choose(1,id===0?1:0);confirmChoice();confirmChoice();start()
  },id)
  await p.waitForFunction(()=>phase==='play')
  const results=await p.evaluate(()=>{
@@ -65,8 +65,13 @@ async function run(channel,input){
  practice()
  const [a,q]=fighters
  action(a,7,false,0,i)
- for(let frame=0;a.attack&&frame<500;frame++)tick(.008)
- return [100-a.mp,a.combo===m.count,100-q.hp===m.damage]
+ let damage=0
+ for(let frame=0;(a.attack||shots.length)&&frame<500;frame++){
+ tick(.008)
+ // Practice restores health after hitstun, sometimes before recovery ends.
+ damage=Math.max(damage,100-q.hp)
+ }
+ return [100-a.mp,a.combo===m.count,damage===m.damage]
  })
  })
  assert.deepEqual(results,[75,75,75,100,100,100].map(cost=>[cost,true,true]),'supers '+id)

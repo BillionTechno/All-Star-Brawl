@@ -29,10 +29,9 @@
     "count": 1
   },
   "dJ": {
-    "name": "升拳",
+    "name": "荒咬",
     "damage": 15,
-    "end": 0.46,
-    "lift": 520,
+    "end": 0.51,
     "count": 1
   },
   "dK": {
@@ -42,17 +41,16 @@
     "count": 2
   },
   "u": {
-    "name": "升拳",
+    "name": "鬼烧",
     "damage": 16,
-    "end": 0.38,
-    "lift": 570,
-    "count": 1
+    "end": 0.57,
+    "count": 1,
+    "lift": 570
   },
   "i": {
-    "name": "炎升拳",
+    "name": "毒咬连击",
     "damage": 19,
-    "end": 0.67,
-    "lift": 570,
+    "end": 0.83,
     "count": 2
   },
   "o": {
@@ -114,16 +112,16 @@
   "front": {
     "name": "飞燕炎舞",
     "damage": 30,
-    "end": 1.32,
+    "end": 0.94,
     "combo": true,
-    "count": 5
+    "count": 4
   },
   "max": {
-    "name": "终式·烈火连环",
+    "name": "大蛇薙",
     "damage": 44,
-    "end": 1.95,
+    "end": 1.15,
     "combo": true,
-    "count": 7
+    "count": 4
   },
   "rear": {
     "name": "崩山肘",
@@ -137,15 +135,15 @@
   "maxFront": {
     "name": "疾风·三连蹴",
     "damage": 45,
-    "end": 1.64,
+    "end": 1.12,
     "combo": true,
-    "capture": true,
     "force": 510,
-    "lockAfter": 5,
-    "count": 6
+    "count": 3,
+    "capture": true,
+    "lockAfter": 4
   },
   "maxBack": {
-    "name": "地扫·双炎升",
+    "name": "地焰·炎升",
     "damage": 43,
     "end": 1.56,
     "combo": true,
