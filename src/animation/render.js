@@ -30,6 +30,12 @@ function draw(){
  fighter({...victim,down:.5,hitAge:.5,x:actor.x+actor.dir*65})
  }else fighter(victim)
  fighter(actor)
+ if(superArt.siphon&&superArt.confirmed&&superArt.step<superArt.count-1){
+ const x=actor.x-actor.dir*65,y=floor+actor.y-264
+ const dx=victim.x-x,dy=floor+victim.y-94-y,jitter=superArt.frame%2?9:-9
+ const arc=[x,y,x+dx*.35,y+dy*.35+jitter,x+dx*.65,y+dy*.65-jitter,x+dx,y+dy]
+ stroke('#46baff',6,...arc);stroke(white,2,...arc)
+ }
  }else fighters.forEach(fighter)
  shots.forEach(drawShot)
  for(let p of fighters)if(p.burst>0){

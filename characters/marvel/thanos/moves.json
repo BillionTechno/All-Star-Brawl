@@ -59,6 +59,7 @@
   },
   "max": {
     "name": "灵魂虹吸",
+    "siphon": true,
     "damage": 45,
     "end": 2.03,
     "count": 12,
