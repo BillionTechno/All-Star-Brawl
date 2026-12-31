@@ -17,7 +17,7 @@ async function run(channel,input){
  assert(await p.locator('#credits').isVisible())
  await press('Escape','k','d','j');await ready()
  assert.equal(await p.evaluate(()=>mode.selectedIndex),1)
- await press('s','a')
+ await press('w','a')
  assert(await p.evaluate(()=>randomPick))
  await press('j','k')
  assert.equal(await p.evaluate(()=>slot),0)
@@ -42,6 +42,12 @@ async function run(channel,input){
  await p.waitForFunction(()=>cv.parentElement.dataset.page==='ready')
  const box=await p.locator('canvas').boundingBox()
  const click=(x,y)=>p.mouse.click(box.x+x*box.width/1120,box.y+y*box.height/560)
+ for(const [x,y,id] of [[760,270,9],[460,365,10],[560,365,11]]){
+ await click(x,y)
+ assert.equal(await p.evaluate(()=>picks[0]),id)
+ }
+ await press('w','d')
+ assert.equal(await p.evaluate(()=>picks[0]),8)
  await click(355,158);await click(520,440);await click(455,159);await click(560,440)
  await click(842,412);await click(560,516)
  await p.waitForFunction(()=>phase==='play')

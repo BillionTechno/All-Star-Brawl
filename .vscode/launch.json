@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试游戏 (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "preLaunchTask": "构建游戏",
+      "file": "${workspaceFolder}/dist/All-Star-Brawl/debug.html"
+    },
+    {
+      "name": "调试游戏 (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "构建游戏",
+      "file": "${workspaceFolder}/dist/All-Star-Brawl/debug.html"
+    }
+  ]
+}

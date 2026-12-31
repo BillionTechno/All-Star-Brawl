@@ -8,7 +8,10 @@
     "kof/mai",
     "marvel/spider-man",
     "marvel/iron-man",
-    "marvel/captain-america"
+    "marvel/captain-america",
+    "breakers/pielle",
+    "breakers/tia",
+    "breakers/condor"
   ],
   "stages": [
     "neon",

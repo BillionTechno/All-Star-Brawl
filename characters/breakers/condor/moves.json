@@ -1,0 +1,180 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "crouch": true,
+    "force": 85
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "crouch": true,
+    "force": 85
+  },
+  "lowJJ": {
+    "name": "蹲拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "crouch": true,
+    "force": 200,
+    "lift": 465
+  },
+  "lowKK": {
+    "name": "蹲腿",
+    "damage": 12,
+    "end": 0.48,
+    "count": 1,
+    "crouch": true,
+    "force": 200
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "skyU": {
+    "name": "凌空膝撞",
+    "damage": 14,
+    "end": 0.41,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "skyI": {
+    "name": "雄鹰扑击",
+    "damage": 20,
+    "end": 0.41,
+    "count": 1,
+    "airAttack": true,
+    "force": 210,
+    "dive": true
+  },
+  "fJ": {
+    "name": "踏步重拳",
+    "damage": 13,
+    "end": 0.46,
+    "count": 1
+  },
+  "fK": {
+    "name": "裂岩踢",
+    "damage": 13,
+    "end": 0.47,
+    "count": 1
+  },
+  "dJ": {
+    "name": "战斧上勾",
+    "damage": 16,
+    "end": 0.57,
+    "count": 1,
+    "lift": 585
+  },
+  "dK": {
+    "name": "碎骨肘",
+    "damage": 16,
+    "end": 0.57,
+    "count": 1,
+    "crush": true
+  },
+  "u": {
+    "name": "飞身冲撞",
+    "damage": 16,
+    "end": 0.64,
+    "count": 1,
+    "force": 490
+  },
+  "i": {
+    "name": "震地重压",
+    "damage": 21,
+    "end": 0.85,
+    "count": 1,
+    "crush": true,
+    "force": 545
+  },
+  "powerU": {
+    "name": "双脚破阵",
+    "damage": 19,
+    "end": 0.71,
+    "count": 2
+  },
+  "powerI": {
+    "name": "裂地升拳",
+    "damage": 23,
+    "end": 0.74,
+    "count": 3,
+    "lift": 620
+  },
+  "o": {
+    "name": "山崩地裂",
+    "damage": 32,
+    "end": 1.23,
+    "count": 5,
+    "combo": false
+  },
+  "front": {
+    "name": "巨鹰突袭",
+    "damage": 31,
+    "end": 1.19,
+    "count": 4,
+    "combo": true
+  },
+  "rear": {
+    "name": "逆袭重拳",
+    "damage": 33,
+    "end": 1.26,
+    "count": 3,
+    "combo": true
+  },
+  "max": {
+    "name": "大地震怒",
+    "damage": 45,
+    "end": 1.81,
+    "count": 7,
+    "combo": true
+  },
+  "maxFront": {
+    "name": "狂鹰破山",
+    "damage": 46,
+    "end": 1.78,
+    "count": 5,
+    "combo": true
+  },
+  "maxBack": {
+    "name": "雷霆重压",
+    "damage": 44,
+    "end": 1.87,
+    "count": 6,
+    "combo": true
+  }
+}

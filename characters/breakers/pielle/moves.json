@@ -1,0 +1,177 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "crouch": true,
+    "force": 85
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "crouch": true,
+    "force": 85
+  },
+  "lowJJ": {
+    "name": "蹲拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "crouch": true,
+    "force": 200,
+    "lift": 465
+  },
+  "lowKK": {
+    "name": "蹲腿",
+    "damage": 12,
+    "end": 0.48,
+    "count": 1,
+    "crouch": true,
+    "force": 200
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.34,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "skyU": {
+    "name": "空中飞踢",
+    "damage": 14,
+    "end": 0.41,
+    "count": 1,
+    "airAttack": true,
+    "force": 210
+  },
+  "skyI": {
+    "name": "落星剑",
+    "damage": 20,
+    "end": 0.41,
+    "count": 1,
+    "airAttack": true,
+    "force": 210,
+    "dive": true
+  },
+  "fJ": {
+    "name": "踏步刺",
+    "damage": 11,
+    "end": 0.4,
+    "count": 1
+  },
+  "fK": {
+    "name": "回身踢",
+    "damage": 12,
+    "end": 0.45,
+    "count": 1
+  },
+  "dJ": {
+    "name": "升龙剑",
+    "damage": 15,
+    "end": 0.61,
+    "count": 2,
+    "lift": 550
+  },
+  "dK": {
+    "name": "断钢斩",
+    "damage": 14,
+    "end": 0.54,
+    "count": 1,
+    "crush": true
+  },
+  "u": {
+    "name": "闪光三刺",
+    "damage": 15,
+    "end": 0.63,
+    "count": 3
+  },
+  "i": {
+    "name": "裂地剑气",
+    "damage": 20,
+    "end": 0.76,
+    "count": 2
+  },
+  "powerU": {
+    "name": "雷光连刺",
+    "damage": 19,
+    "end": 0.76,
+    "count": 5
+  },
+  "powerI": {
+    "name": "腾空十字斩",
+    "damage": 23,
+    "end": 0.7,
+    "count": 2,
+    "lift": 570
+  },
+  "o": {
+    "name": "雷霆剑舞",
+    "damage": 32,
+    "end": 1.23,
+    "count": 5,
+    "combo": false
+  },
+  "front": {
+    "name": "破阵升龙",
+    "damage": 31,
+    "end": 1.19,
+    "count": 5,
+    "combo": true
+  },
+  "rear": {
+    "name": "逆光裂地",
+    "damage": 33,
+    "end": 1.26,
+    "count": 5,
+    "combo": true
+  },
+  "max": {
+    "name": "雷神连剑",
+    "damage": 45,
+    "end": 1.81,
+    "count": 8,
+    "combo": true
+  },
+  "maxFront": {
+    "name": "苍穹十字剑",
+    "damage": 46,
+    "end": 1.78,
+    "count": 7,
+    "combo": true
+  },
+  "maxBack": {
+    "name": "终幕雷光",
+    "damage": 44,
+    "end": 1.87,
+    "count": 7,
+    "combo": true
+  }
+}

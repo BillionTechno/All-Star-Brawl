@@ -34,8 +34,11 @@ cv.onclick=e=>{
  else confirmChoice()
  return
  }
- if(y>=143&&y<389&&x>=313&&x<813)selectCard(Math.floor((y-143)/123)*5+Math.floor((x-313)/100))
- else if(y>410&&x>412&&x<708)confirmChoice()
+ for(let j=0;j<=roster.length;j++){
+ const [left,top]=cardPosition(j)
+ if(x>=left&&x<left+94&&y>=top&&y<top+90)return selectCard(j)
+ }
+ if(y>=428&&y<481&&x>412&&x<708)confirmChoice()
  else if(y>510){if(x>720)guide();else backStep()}
 }
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()

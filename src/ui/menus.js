@@ -96,13 +96,22 @@ function backStep(){
  if(slot===0)return goHome()
  randomPick=false;showStep(slot-1);beep(250)
 }
+// The short last row is centered under the two full rows.
+function cardPosition(j){
+ return [313+j%5*100+(j>=10?100:0),126+Math.floor(j/5)*98]
+}
 function navigate(d){
  if(slot===2)return changeMap(stage+Math.sign(d))
- const old=randomPick?9:picks[slot],index=Math.abs(d)===5?(old+5)%10:Math.floor(old/5)*5+(old%5+d+5)%5
+ const old=randomPick?roster.length:picks[slot],row=Math.floor(old/5),width=row===2?3:5
+ let index=row*5+(old%5+d+width)%width
+ if(Math.abs(d)===5){
+ const next=(row+Math.sign(d)+3)%3,col=old%5+(row===2?1:0)
+ index=next===2?10+Math.max(0,Math.min(2,col-1)):next*5+col
+ }
  selectCard(index)
 }
 function selectCard(index){
- randomPick=index===9
+ randomPick=index===roster.length
  if(!randomPick)choose(slot,index)
  else beep(410)
 }
@@ -130,18 +139,18 @@ function selection(){
  }
  }
  header('选择格斗家','FIGHTER SELECT')
- const cursor=randomPick?9:picks[slot]
- for(let j=0;j<10;j++){
- const x=313+j%5*100,y=143+Math.floor(j/5)*123
+ const cursor=randomPick?roster.length:picks[slot]
+ for(let j=0;j<=roster.length;j++){
+ const [x,y]=cardPosition(j)
  const active=j===cursor,locked=slot&&picks[0]===j
- if(active||locked)rect(x-4,y-4,102,121,active?gold:red)
- rect(x,y,94,113,'#131832')
- if(j<9){
+ if(active||locked)rect(x-4,y-4,102,98,active?gold:red)
+ rect(x,y,94,90,'#131832')
+ if(j<roster.length){
  const c=roster[j].color
- rect(x,y,94,86,gradient(y,86,c+'27',c+'86'))
- clip(x,y,94,86);portrait(j,x-16,y+6);g.restore()
- txt(roster[j].name,x+47,y+106,18,white)
- }else{small('?',x+47,y+67,45,gold);txt('随机',x+47,y+106,18)}
+ rect(x,y,94,65,gradient(y,65,c+'27',c+'86'))
+ clip(x,y,94,65);portrait(j,x-16,y+1);g.restore()
+ txt(roster[j].name,x+47,y+84,18,white)
+ }else{small('?',x+47,y+53,40,gold);txt('随机',x+47,y+84,18)}
  if(locked||active){
  if(locked&&active){rect(x+53,y,41,23,blue);txt(label(1),x+73,y+18,16,ink)}
  const tag=locked?'1P':label(slot)
@@ -149,7 +158,7 @@ function selection(){
  }
  }
  txt(slot?'选择对手':'选择你的角色',560,114,24,side(slot))
- panel(418,415,284,53,gold);txt('J   确认选择',560,452,26,ink)
+ panel(418,428,284,53,gold);txt('J   确认选择',560,465,26,ink)
  footer('WASD  选择      J  确认      K  返回      H  出招表')
 }
 function stagePicker(){
