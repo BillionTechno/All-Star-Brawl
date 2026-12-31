@@ -1,0 +1,137 @@
+{
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "fJ": {
+    "name": "龙炎舞",
+    "damage": 14,
+    "end": 0.64,
+    "count": 1
+  },
+  "fK": {
+    "name": "飞燕踢",
+    "damage": 12,
+    "end": 0.42,
+    "lift": 370,
+    "count": 1
+  },
+  "dJ": {
+    "name": "花蝶扇",
+    "damage": 14,
+    "end": 0.32,
+    "shot": [
+      8,
+      92,
+      68,
+      15
+    ],
+    "count": 1
+  },
+  "dK": {
+    "name": "回旋扇",
+    "damage": 15,
+    "end": 0.68,
+    "count": 2
+  },
+  "u": {
+    "name": "花蝶扇",
+    "damage": 14,
+    "end": 0.32,
+    "shot": [
+      8,
+      92,
+      68,
+      15
+    ],
+    "count": 1
+  },
+  "i": {
+    "name": "乱花蝶",
+    "damage": 19,
+    "end": 1.04,
+    "count": 3
+  },
+  "o": {
+    "name": "超必杀忍蜂",
+    "damage": 32,
+    "end": 1.27,
+    "count": 4
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "crouch": true,
+    "force": 54,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "crouch": true,
+    "force": 67,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "crouch": true,
+    "force": 165,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "crouch": true,
+    "force": 300,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "front": {
+    "name": "花扇焰舞",
+    "damage": 31,
+    "end": 1.48,
+    "combo": true,
+    "count": 4
+  },
+  "max": {
+    "name": "炎舞·忍蜂连袭",
+    "damage": 44,
+    "end": 2.12,
+    "combo": true,
+    "capture": true,
+    "lockAfter": 12,
+    "count": 8
+  }
+}

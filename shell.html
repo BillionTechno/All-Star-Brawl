@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全明星大乱斗 | ALL-STAR BRAWL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#282039,#0b0b14 78%);color:white;min-height:100svh;display:grid;place-items:center;font:bold 15px "Microsoft YaHei",sans-serif}
+main{width:min(96vw,1170px,164vh);padding:14px 0}header,footer,nav,.keys{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between;margin:14px 0}
+h1{margin:0;font:italic 1000 30px sans-serif;letter-spacing:2px;text-shadow:3px 3px #ce3843}
+em{color:#ff724c;font:italic 900 14px Arial;letter-spacing:2px;margin-left:10px;text-shadow:none}
+select,button{background:#232134;color:#eeeafa;font:inherit;border:1px solid #47445b;padding:8px 14px;border-radius:5px;cursor:pointer}
+button:hover,select:hover{border-color:white}#start{background:#ff633e;color:#1c0d18;border-color:#ff8e54;font-weight:900;min-width:104px}
+canvas{display:block;width:100%;box-shadow:0 18px 60px #0007;outline:1px solid #ffffff26;cursor:pointer}
+.keys{color:#cdc9dc;gap:9px;font-size:14px}kbd{background:#292539;box-shadow:0 2px #514861;border-radius:4px;padding:4px 8px;color:white;font: bold 14px monospace}
+strong{color:#ff815c}#second strong{color:#56efff}[hidden]{display:none!important}
+#tips{color:#aaa5bb;font-size:13px}
+@media(max-width:850px){main{width:97vw}h1{font-size:22px}header,nav,footer,.keys{gap:7px}select,button,.keys,kbd{font-size:12px;padding:4px}em{display:none}}
+#lab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}#stats{color:#ffcf83}#history{margin-left:auto;letter-spacing:2px;min-height:24px}body:has(#lab:not([hidden])) main{width:min(96vw,1170px,148vh)}
+<!-- FONTS -->
+body{background:#070914;font:18px Arc,sans-serif}
+main{width:min(97vw,1480px,162vh)}
+header,footer{margin:9px 0}h1{font:25px Arc;color:#ffd450;text-shadow:2px 2px #a12b34}
+em{font:10px Press;color:#fff}
+button,select,kbd{border-radius:0;background:#141933;border:1px solid #414566;box-shadow:none}
+button,select{padding:6px 11px;font:17px Arc}
+button:hover,select:hover{color:#ffd450;border-color:#ffd450}
+#start{background:#ffcc45;color:#121026;border:0}
+#lab{background:#131931;border-left:4px solid #ffcb40;padding:8px}
+#tips,.keys{font:16px Arc;color:#bbbdd4}
+canvas{outline:3px solid #282942;box-shadow:0 5px #030414}
+main[data-page=home] header,main[data-page=home] footer{display:none}
+main[data-page=home]{width:min(100vw,196vh)}
+dialog{width:min(760px,85vw);max-height:75vh;color:white;background:#10132a;border:3px solid gold}
+dialog::backdrop{background:#06081bce}pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:900px){header h1,footer #tips{display:none}nav{gap:3px}button,select{font-size:14px}}
+</style>
+<main data-page="home"><header><h1>全明星大乱斗 <em>ALL-STAR BRAWL</em></h1>
+<nav><button id="home">主菜单</button><button id="full">全屏</button><select id="mode" aria-label="模式"><option>人机 · 普通</option><option>人机 · 简单</option><option>人机 · 困难</option><option>本地双人</option><option>练习模式</option></select><button id="sound">音效关</button><button id="guide">出招表</button><button id="reset">选人</button><button id="start">开始对战</button></nav></header>
+<canvas width="2240" height="1120" aria-label="横版格斗游戏，回车开始，Esc 暂停"></canvas>
+<footer><div class="keys"><strong>1P</strong><kbd>A D</kbd>移动 <kbd>W</kbd>跳 <kbd>J</kbd>拳 <kbd>K</kbd>踢 <kbd>后</kbd>格挡 <kbd>L</kbd>闪避 <kbd>U</kbd>25 气 <kbd>I</kbd>40 气 <kbd>O</kbd>超必杀 <kbd>S + O</kbd>MAX</div>
+<div id="tips">J+K 近身投 · T 挑衅 · H 出招表 · Esc 暂停</div>
+<div class="keys" id="second" hidden><strong>2P</strong><kbd>← →</kbd>移动 <kbd>↓</kbd>蹲 <kbd>↑</kbd>跳 <kbd>1</kbd>拳 <kbd>2</kbd>踢 <kbd>后</kbd>挡 <kbd>3</kbd>闪避 <kbd>4</kbd>25 气 <kbd>5</kbd>40 气 <kbd>6</kbd>必杀 <kbd>1+2</kbd>投</div></footer><div id="lab" hidden><select id="dummy" aria-label="木桩行为"><option>木桩 · 站立</option><option>木桩 · 站防</option><option>木桩 · 受击后防御</option><option>木桩 · 跳跃</option><option>木桩 · 蹲防</option></select><select id="energy" aria-label="练习气量"><option>无限气</option><option>实战扣气</option></select><button id="again">R 重置</button><span id="stats"></span><kbd id="history">等待输入</kbd></div></main><dialog id="credits"><form method="dialog"><button>关闭</button></form><pre>CREDITS</pre></dialog>
+<!-- GAME -->
+</html>

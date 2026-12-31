@@ -1,0 +1,122 @@
+{
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "fJ": {
+    "name": "三节棍",
+    "damage": 12,
+    "end": 0.65,
+    "count": 1
+  },
+  "fK": {
+    "name": "旋风棍",
+    "damage": 16,
+    "end": 0.85,
+    "count": 5
+  },
+  "dJ": {
+    "name": "火炎三节棍",
+    "damage": 16,
+    "end": 0.82,
+    "count": 2
+  },
+  "dK": {
+    "name": "大回转蹴",
+    "damage": 16,
+    "end": 0.68,
+    "lift": 450,
+    "count": 1
+  },
+  "u": {
+    "name": "集点连破棍",
+    "damage": 16,
+    "end": 0.84,
+    "count": 4
+  },
+  "i": {
+    "name": "旋风棍",
+    "damage": 18,
+    "end": 1.02,
+    "count": 6
+  },
+  "o": {
+    "name": "超火炎旋风棍",
+    "damage": 35,
+    "end": 1.8,
+    "count": 5
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "crouch": true,
+    "force": 54,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "crouch": true,
+    "force": 67,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "crouch": true,
+    "force": 165,
+    "lift": 450,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "crouch": true,
+    "force": 300,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "front": {
+    "name": "大旋风",
+    "damage": 32,
+    "end": 1.46,
+    "count": 6
+  },
+  "max": {
+    "name": "大旋风",
+    "damage": 45,
+    "end": 2.18,
+    "count": 12
+  }
+}

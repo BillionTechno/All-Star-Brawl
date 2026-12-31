@@ -1,0 +1,152 @@
+{
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "fJ": {
+    "name": "爆裂踢",
+    "damage": 14,
+    "end": 0.59,
+    "crush": true,
+    "count": 1
+  },
+  "fK": {
+    "name": "下段踢",
+    "damage": 12,
+    "end": 0.32,
+    "count": 1
+  },
+  "dJ": {
+    "name": "突进重拳",
+    "damage": 18,
+    "end": 0.5,
+    "crush": true,
+    "count": 1
+  },
+  "dK": {
+    "name": "俯冲拳",
+    "damage": 17,
+    "end": 0.9,
+    "count": 1
+  },
+  "u": {
+    "name": "扫堂腿",
+    "damage": 15,
+    "end": 0.35,
+    "count": 1
+  },
+  "i": {
+    "name": "机炮拳",
+    "damage": 22,
+    "end": 1.17,
+    "count": 10
+  },
+  "o": {
+    "name": "宇宙幻影",
+    "damage": 36,
+    "end": 1.19,
+    "crush": true,
+    "count": 1
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "crouch": true,
+    "force": 54,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "crouch": true,
+    "force": 67,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "crouch": true,
+    "force": 165,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "crouch": true,
+    "force": 300,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "front": {
+    "name": "超级机炮拳",
+    "damage": 33,
+    "end": 1.93,
+    "capture": true,
+    "lockAfter": 30,
+    "count": 10
+  },
+  "rear": {
+    "name": "骑马机炮拳",
+    "damage": 35,
+    "end": 1.9,
+    "capture": true,
+    "mount": 28,
+    "lockAfter": 27,
+    "count": 9
+  },
+  "max": {
+    "name": "宇宙幻影",
+    "damage": 46,
+    "end": 1.58,
+    "crush": true,
+    "count": 4
+  },
+  "maxFront": {
+    "name": "超级机炮拳",
+    "damage": 46,
+    "end": 2.92,
+    "capture": true,
+    "lockAfter": 31,
+    "count": 19
+  },
+  "maxBack": {
+    "name": "骑马机炮拳",
+    "damage": 47,
+    "end": 2.74,
+    "capture": true,
+    "mount": 30,
+    "lockAfter": 29,
+    "count": 15
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "force": 85,
+    "crouch": true,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "force": 85,
+    "crouch": true,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲拳",
+    "damage": 10,
+    "end": 0.43,
+    "force": 200,
+    "crouch": true,
+    "lift": 465,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲腿",
+    "damage": 12,
+    "end": 0.48,
+    "force": 200,
+    "crouch": true,
+    "count": 1
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "powerI": {
+    "name": "回旋蛛踢",
+    "damage": 23,
+    "end": 0.95,
+    "lift": 480,
+    "count": 2
+  },
+  "skyU": {
+    "name": "空中蛛网",
+    "damage": 13,
+    "end": 0.41,
+    "shot": [
+      4,
+      65,
+      38,
+      19
+    ],
+    "slope": 0.54,
+    "airAttack": true,
+    "type": "硬直",
+    "count": 1
+  },
+  "skyI": {
+    "name": "幻影俯冲",
+    "damage": 19,
+    "end": 0.42,
+    "airAttack": true,
+    "dive": true,
+    "count": 1
+  },
+  "rear": {
+    "name": "残影突袭",
+    "damage": 33,
+    "end": 1.18,
+    "combo": true,
+    "count": 5
+  },
+  "maxFront": {
+    "name": "残影天罗",
+    "damage": 46,
+    "end": 1.82,
+    "combo": true,
+    "capture": true,
+    "lockAfter": 12,
+    "count": 6
+  },
+  "maxBack": {
+    "name": "蛛网绞杀",
+    "damage": 44,
+    "end": 1.76,
+    "combo": true,
+    "capture": true,
+    "lockAfter": 7,
+    "count": 7
+  },
+  "fJ": {
+    "name": "飞身直拳",
+    "damage": 11,
+    "end": 0.4,
+    "count": 1
+  },
+  "fK": {
+    "name": "翻身鞭腿",
+    "damage": 12,
+    "end": 0.52,
+    "count": 1
+  },
+  "dJ": {
+    "name": "蜘蛛升拳",
+    "damage": 15,
+    "end": 0.65,
+    "lift": 560,
+    "count": 2
+  },
+  "dK": {
+    "name": "滑铲",
+    "damage": 13,
+    "end": 0.5,
+    "crush": true,
+    "count": 1
+  },
+  "u": {
+    "name": "蛛网束缚",
+    "damage": 11,
+    "end": 0.47,
+    "shot": [
+      4,
+      65,
+      65,
+      23
+    ],
+    "type": "硬直",
+    "count": 1
+  },
+  "i": {
+    "name": "蛛丝摆踢",
+    "damage": 19,
+    "end": 0.76,
+    "lift": 420,
+    "count": 1
+  },
+  "o": {
+    "name": "蛛网旋击",
+    "damage": 31,
+    "end": 1.24,
+    "count": 4
+  },
+  "front": {
+    "name": "凌空追猎",
+    "damage": 33,
+    "end": 1.29,
+    "combo": true,
+    "count": 3
+  },
+  "max": {
+    "name": "蛛影连袭",
+    "damage": 43,
+    "end": 1.95,
+    "combo": true,
+    "capture": true,
+    "lockAfter": 12,
+    "count": 8
+  }
+}

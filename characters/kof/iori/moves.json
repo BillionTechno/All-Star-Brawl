@@ -1,0 +1,147 @@
+{
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "fJ": {
+    "name": "葵花",
+    "damage": 14,
+    "end": 0.59,
+    "count": 2
+  },
+  "fK": {
+    "name": "上段踢",
+    "damage": 14,
+    "end": 0.62,
+    "crush": true,
+    "count": 1
+  },
+  "dJ": {
+    "name": "暗拂",
+    "damage": 14,
+    "end": 0.63,
+    "shot": [
+      5,
+      77,
+      15,
+      14
+    ],
+    "count": 1
+  },
+  "dK": {
+    "name": "鬼烧",
+    "damage": 17,
+    "end": 0.76,
+    "lift": 580,
+    "count": 2
+  },
+  "u": {
+    "name": "暗拂",
+    "damage": 14,
+    "end": 0.63,
+    "shot": [
+      5,
+      77,
+      15,
+      14
+    ],
+    "count": 1
+  },
+  "i": {
+    "name": "琴月阴",
+    "damage": 19,
+    "end": 1,
+    "count": 3
+  },
+  "o": {
+    "name": "八稚女",
+    "damage": 34,
+    "end": 2.05,
+    "capture": true,
+    "count": 10
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "crouch": true,
+    "force": 54,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "crouch": true,
+    "force": 67,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "crouch": true,
+    "force": 165,
+    "lift": 450,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "crouch": true,
+    "force": 300,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "front": {
+    "name": "八酒杯",
+    "damage": 30,
+    "end": 1.48,
+    "pillar": true,
+    "count": 1
+  },
+  "max": {
+    "name": "八稚女",
+    "damage": 46,
+    "end": 2.34,
+    "capture": true,
+    "mount": 25,
+    "lockAfter": 21,
+    "count": 15
+  },
+  "maxFront": {
+    "name": "八酒杯",
+    "damage": 42,
+    "end": 1.72,
+    "pillar": true,
+    "count": 1
+  }
+}

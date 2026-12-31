@@ -1,0 +1,123 @@
+{
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "fJ": {
+    "name": "雷神拳",
+    "damage": 14,
+    "end": 0.66,
+    "count": 1
+  },
+  "fK": {
+    "name": "飞膝",
+    "damage": 11,
+    "end": 0.36,
+    "count": 1
+  },
+  "dJ": {
+    "name": "对空雷神拳",
+    "damage": 16,
+    "end": 0.7,
+    "lift": 490,
+    "count": 2
+  },
+  "dK": {
+    "name": "真空片手驹",
+    "damage": 13,
+    "end": 0.44,
+    "count": 1
+  },
+  "u": {
+    "name": "真空踢",
+    "damage": 14,
+    "end": 0.33,
+    "count": 1
+  },
+  "i": {
+    "name": "雷神拳",
+    "damage": 18,
+    "end": 0.86,
+    "type": "麻痹",
+    "count": 3
+  },
+  "o": {
+    "name": "雷光拳",
+    "damage": 33,
+    "end": 1.26,
+    "count": 5
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "crouch": true,
+    "force": 54,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "crouch": true,
+    "force": 67,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "crouch": true,
+    "force": 165,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "crouch": true,
+    "force": 300,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "front": {
+    "name": "真空回旋踢",
+    "damage": 30,
+    "end": 1.44,
+    "count": 6
+  },
+  "max": {
+    "name": "雷光连舞",
+    "damage": 43,
+    "end": 1.94,
+    "combo": true,
+    "count": 8
+  }
+}

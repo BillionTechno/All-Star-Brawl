@@ -1,0 +1,173 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "force": 85,
+    "crouch": true,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "force": 85,
+    "crouch": true,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲拳",
+    "damage": 10,
+    "end": 0.43,
+    "force": 200,
+    "crouch": true,
+    "lift": 465,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲腿",
+    "damage": 12,
+    "end": 0.48,
+    "force": 200,
+    "crouch": true,
+    "count": 1
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "force": 200,
+    "airAttack": true,
+    "count": 1
+  },
+  "powerU": {
+    "name": "交叉光束",
+    "damage": 21,
+    "end": 0.79,
+    "count": 4
+  },
+  "powerI": {
+    "name": "肩炮齐射",
+    "damage": 24,
+    "end": 0.87,
+    "count": 4
+  },
+  "skyU": {
+    "name": "空中脉冲",
+    "damage": 15,
+    "end": 0.42,
+    "airAttack": true,
+    "count": 2
+  },
+  "skyI": {
+    "name": "喷射突袭",
+    "damage": 19,
+    "end": 0.48,
+    "airAttack": true,
+    "dive": true,
+    "count": 1
+  },
+  "rear": {
+    "name": "火力封锁",
+    "damage": 34,
+    "end": 1.43,
+    "combo": true,
+    "count": 8
+  },
+  "maxFront": {
+    "name": "轨道轰炸",
+    "damage": 46,
+    "end": 2.19,
+    "combo": true,
+    "count": 12
+  },
+  "maxBack": {
+    "name": "棱镜风暴",
+    "damage": 45,
+    "end": 1.98,
+    "combo": true,
+    "count": 14
+  },
+  "fJ": {
+    "name": "推进撞击",
+    "damage": 12,
+    "end": 0.39,
+    "count": 1
+  },
+  "fK": {
+    "name": "推进飞踢",
+    "damage": 13,
+    "end": 0.46,
+    "count": 1
+  },
+  "dJ": {
+    "name": "上挑斥力炮",
+    "damage": 15,
+    "end": 0.56,
+    "lift": 550,
+    "count": 1
+  },
+  "dK": {
+    "name": "低位推进",
+    "damage": 14,
+    "end": 0.54,
+    "crush": true,
+    "count": 1
+  },
+  "u": {
+    "name": "掌心炮",
+    "damage": 14,
+    "end": 0.5,
+    "count": 2
+  },
+  "i": {
+    "name": "脉冲重踢",
+    "damage": 20,
+    "end": 0.64,
+    "crush": true,
+    "count": 2
+  },
+  "o": {
+    "name": "胸口激光",
+    "damage": 30,
+    "end": 1.14,
+    "count": 6
+  },
+  "front": {
+    "name": "重型光子炮",
+    "damage": 34,
+    "end": 1.7,
+    "count": 8
+  },
+  "max": {
+    "name": "过载齐射",
+    "damage": 44,
+    "end": 2.22,
+    "combo": true,
+    "count": 16
+  }
+}

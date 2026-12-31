@@ -1,0 +1,128 @@
+{
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "fJ": {
+    "name": "踏步肘",
+    "damage": 11,
+    "end": 0.48,
+    "count": 1
+  },
+  "fK": {
+    "name": "上段踢",
+    "damage": 12,
+    "end": 0.46,
+    "lift": 390,
+    "count": 1
+  },
+  "dJ": {
+    "name": "升拳",
+    "damage": 15,
+    "end": 0.46,
+    "lift": 520,
+    "count": 1
+  },
+  "dK": {
+    "name": "飞燕连踢",
+    "damage": 16,
+    "end": 0.72,
+    "count": 2
+  },
+  "u": {
+    "name": "升拳",
+    "damage": 16,
+    "end": 0.38,
+    "lift": 570,
+    "count": 1
+  },
+  "i": {
+    "name": "炎升拳",
+    "damage": 19,
+    "end": 0.67,
+    "lift": 570,
+    "count": 2
+  },
+  "o": {
+    "name": "焰流三式",
+    "damage": 31,
+    "end": 1.26,
+    "combo": true,
+    "count": 5
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "crouch": true,
+    "force": 54,
+    "count": 1
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "crouch": true,
+    "force": 67,
+    "count": 1
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "crouch": true,
+    "force": 165,
+    "lift": 450,
+    "count": 1
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "crouch": true,
+    "force": 300,
+    "count": 1
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "airAttack": true,
+    "force": 95,
+    "count": 1
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "airAttack": true,
+    "force": 185,
+    "count": 1
+  },
+  "front": {
+    "name": "飞燕炎舞",
+    "damage": 30,
+    "end": 1.32,
+    "combo": true,
+    "count": 5
+  },
+  "max": {
+    "name": "终式·烈火连环",
+    "damage": 44,
+    "end": 1.95,
+    "combo": true,
+    "count": 7
+  }
+}

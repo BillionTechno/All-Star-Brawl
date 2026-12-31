@@ -1,0 +1,21 @@
+{
+  "characters": [
+    "kof/kyo",
+    "kof/benimaru",
+    "kof/billy",
+    "kof/ralf",
+    "kof/iori",
+    "kof/mai",
+    "marvel/spider-man",
+    "marvel/iron-man",
+    "marvel/captain-america"
+  ],
+  "stages": [
+    "neon",
+    "shrine",
+    "snow",
+    "waterfall",
+    "underwater",
+    "volcano"
+  ]
+}

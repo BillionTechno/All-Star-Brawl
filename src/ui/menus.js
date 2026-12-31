@@ -1,0 +1,188 @@
+function showcase(p,x,y,z,pose,progress=0){
+ if(!arcade[p.hero.id].pages)return
+ if(!pose){
+ pose='idle'
+ const frames=arcade[p.hero.id].clips.idle[1]
+ progress=((elapsed*1000+p.i*185)/frames[frames.length-1][6])%1
+ }
+ const model={...p,x:0,y:0,dir:p.i?-1:1,pose,progress,attack:null,stun:0,down:0,guard:false,walk:0,roll:0,crouch:0,hp:100}
+ g.save();g.translate(x,y);g.scale(z,z);g.translate(0,-floor)
+ if(pose==='idle'){
+ const f=spriteFrame(model)
+ model.y=-(f[5]+f[3])*zoom[p.hero.id]
+ }
+ fighter(model);g.restore()
+}
+function logo(y=124,scale=1,reveal=1){
+ g.save();g.translate(560,y);g.scale(scale,scale);g.transform(1,-.035,-.16,1,0,0)
+ g.textAlign='center';g.font='108px Arc,sans-serif';g.lineJoin='bevel'
+ const title='全明星大乱斗'
+ if(reveal<1){
+ g.beginPath()
+ for(let i=0;i<66;i++)for(let j=0;j<14;j++)if((i*31+j*71)%101<101*reveal)g.rect(i*11-363,j*11-98,11,11)
+ g.clip()
+ }
+ for(const [dy,w,c] of [[13,21,ink],[8,15,'#b62236'],[2,12,ink],[0,5,'#ffea84']]){
+ g.lineWidth=w;g.strokeStyle=c;g.strokeText(title,0,dy)
+ }
+ const a=gradient(-87,94,'#fffef2','#ffe74c','#ff8a14','#ff5031')
+ g.fillStyle=a;g.fillText(title,0,0)
+ panel(-227,20,454,32,ink)
+ small('ALL-STAR BRAWL',0,44,18,gold)
+ for(let d of [-1,1]){
+ txt('★',d*178,45,26,red)
+ for(let j=0;j<3;j++)rect(d>0?230:-340+j*18,23+j*10,110-j*18,5,j===0?gold:red)
+ }
+ g.restore()
+}
+function header(title,tag){
+ rect(0,0,1120,77,gradient(0,77,'#070a1a','#070a1a00'))
+ small(tag,560,23,11,gold)
+ txt(title,560,62,36)
+}
+function footer(t){
+ rect(0,510,1120,50,'#070a19f2');rect(0,510,1120,2,'#41416c')
+ txt(t,560,543,20,'#fff2cd')
+}
+function curtain(){
+ const u=Math.min(1,(elapsed-pageStart)/.21)
+ if(u>=1)return
+ for(let j=0;j<20;j++){
+ const w=Math.round(1120*Math.min(1,Math.max(0,1-u*1.23+(j%4)*.07)))
+ if(w){rect(1120-w,j*28,w,28,ink);rect(1120-w,j*28,5,28,gold)}
+ }
+}
+let pageStart=-1,lastPage=''
+function titleScreen(){
+ field(0,elapsed,Math.sin(elapsed*.45))
+ rect(0,0,1120,560,gradient(0,560,'#0c0d29cb','#19092d45','#09091ac4'))
+ const pair=resources.titlePair(elapsed)
+ for(let i=0;i<2;i++){
+ const hero=roster[pair[i]]
+ glow(i?926:190,361,248,side(i)+'42')
+ showcase({hero,i},i?902:183,477,hero.id===6?1.53:1.43)
+ }
+ logo(122+Math.sin(elapsed*2)*3,.94)
+ const opts=settings?['音效    '+(audio?.state==='running'?'开启':'关闭'),'全屏显示','素材署名','返回主菜单']:['街机对战','双人对战','练习模式','游戏设置']
+ const sub=settings?['SOUND','SCREEN','CREDITS','BACK']:['ARCADE','VERSUS','TRAINING','OPTIONS']
+ for(let i=0;i<4;i++){
+ let active=menu===i,y=224+i*56,x=active?379:389,w=active?362:342
+ panel(x,y+5,w,47,active?'#ca382a':'#29284d')
+ panel(x,y,w,47,active?gold:'#0c1028f2')
+ txt(opts[i],x+49,y+33,25,active?ink:white,'left')
+ small(sub[i],x+w-24,y+29,11,active?ink:'#9aabd3','right')
+ if(active)txt('▶',x+24+Math.sin(elapsed*7)*3,y+32,22,ink)
+ }
+ if(!settings&&menu===0)txt('◀   '+['普通','简单','困难'][difficulty]+'   ▶',560,483,22,gold)
+ footer(settings?'↑ ↓  选择     J  确认     K  返回':'W S  选择     A D  难度     J  开始     H  出招表')
+}
+function goHome(){
+ reset(true);phase='home';menu=0;settings=false;randomPick=false;stage=0
+}
+function acceptMenu(){
+ beep(610)
+ if(settings){
+ if(menu===0)$('sound').click()
+ if(menu===1)$('full').click()
+ if(menu===2)$('credits').showModal()
+ if(menu===3){settings=false;menu=3}
+ return
+ }
+ if(menu===3){settings=true;menu=0;return}
+ mode.selectedIndex=[difficulty,3,4][menu];reset()
+}
+function difficultyStep(d){difficulty=(difficulty+d+3)%3;beep(345)}
+function backStep(){
+ if(slot===0)return goHome()
+ randomPick=false;showStep(slot-1);beep(250)
+}
+function navigate(d){
+ if(slot===2)return changeMap(stage+Math.sign(d))
+ const old=randomPick?9:picks[slot],index=Math.abs(d)===5?(old+5)%10:Math.floor(old/5)*5+(old%5+d+5)%5
+ selectCard(index)
+}
+function selectCard(index){
+ randomPick=index===9
+ if(!randomPick)choose(slot,index)
+ else beep(410)
+}
+function selection(){
+ if(slot===2)return stagePicker()
+ field(0);rect(0,0,1120,560,'#07081de3')
+
+ for(const p of fighters){
+ const i=p.i,c=side(i),x=i?970:150,id=p.hero.id,unknown=slot===i&&randomPick
+ g.save();if(i){g.translate(1120,0);g.scale(-1,1)}
+ poly(c+'48',0,0,323,0,234,510,0,510);poly(c,318,0,324,0,235,510,229,510)
+ for(let j=0;j<48;j++)rect(0,j*11,312-j*1.89,2,c+'26')
+ g.restore()
+ panel(x-82,34,164,32,c);small(label(i)==='木桩'?'CPU':label(i),x,57,17,ink)
+ if(unknown){small('?',x,277,100,gold);txt('随机角色',x,374,32)}
+ else{
+ const u=(elapsed-confirmedAt)/.6
+ const pose=i<slot&&u<1?'taunt':undefined
+ clip(i?770:0,72,350,275);showcase(p,x,335,id===2?1.02:1.18,pose,u);g.restore()
+ txt(p.hero.name,x,378,32);txt(p.hero.style,x,405,20,c)
+ p.hero.ratings.forEach((rating,r)=>{
+ txt(['速度','力量','射程'][r],x-85,432+r*25,18,white,'left')
+ for(let a=0;a<5;a++)panel(x-29+a*24,419+r*25,22,13,a<rating?c:'#434660',3)
+ })
+ }
+ }
+ header('选择格斗家','FIGHTER SELECT')
+ const cursor=randomPick?9:picks[slot]
+ for(let j=0;j<10;j++){
+ const x=313+j%5*100,y=143+Math.floor(j/5)*123
+ const active=j===cursor,locked=slot&&picks[0]===j
+ if(active||locked)rect(x-4,y-4,102,121,active?gold:red)
+ rect(x,y,94,113,'#131832')
+ if(j<9){
+ const c=roster[j].color
+ rect(x,y,94,86,gradient(y,86,c+'27',c+'86'))
+ clip(x,y,94,86);portrait(j,x-16,y+6);g.restore()
+ txt(roster[j].name,x+47,y+106,18,white)
+ }else{small('?',x+47,y+67,45,gold);txt('随机',x+47,y+106,18)}
+ if(locked||active){
+ if(locked&&active){rect(x+53,y,41,23,blue);txt(label(1),x+73,y+18,16,ink)}
+ const tag=locked?'1P':label(slot)
+ rect(x,y,41,23,locked?red:side(slot));txt(tag,x+20,y+18,17,ink)
+ }
+ }
+ txt(slot?'选择对手':'选择你的角色',560,114,24,side(slot))
+ panel(418,415,284,53,gold);txt('J   确认选择',560,452,26,ink)
+ footer('WASD  选择      J  确认      K  返回      H  出招表')
+}
+function stagePicker(){
+ g.save();g.translate(0,-98);field(stage)
+ for(const p of fighters)showcase(p,p.i?873:247,455,.91,p.i&&elapsed-confirmedAt<.6?'taunt':undefined,(elapsed-confirmedAt)/.6)
+ g.restore()
+ header(stages[stage],'STAGE 0'+(stage+1))
+ rect(0,366,1120,144,'#0b0c23')
+ maps.forEach((im,j)=>{
+ if(!im)return
+ const x=24+j*180
+ rect(x-4,380,178,115,j===stage?gold:'#343653');g.drawImage(im,x,384,170,83)
+ if(j!==stage)rect(x,384,170,83,'#09092155')
+ txt(stages[j],x+85,489,18,j===stage?ink:white)
+ })
+ footer('K  返回         ◀  A D  切换场景  ▶         J  '+(lab()?'开始练习':'开始对战'))
+}
+function versus(){
+ const t=(3.85-delay)/1.5
+ rect(0,0,1120,560,'#05071dd9')
+ for(const p of fighters){
+ const i=p.i,x=(i?835:285)+(i?1:-1)*Math.pow(Math.max(0,1-t*4),3)*640
+ g.save();g.translate(x,0)
+ panel(-265,62,530,417,side(i)+'6e',81)
+ panel(-241,388,482,76,ink)
+ showcase(p,0,382,p.hero.id===2?1:1.3)
+ txt(p.hero.name,0,440,42);small(i?(dual()?'2P':'CPU'):'1P',0,111,22,side(i))
+ g.restore()
+ }
+ for(let j=0;j<42;j++){
+ const d=j%2?1:-1,r=(j*29+290*t)%480
+ rect(560+d*(60+r),275+Math.sin(j*31)*r*.44,4+j%5,3,j%3?gold:side(j%2))
+ }
+ if(t>.17){small('VS',563,320,74,red);small('VS',560,311,74,gold)}
+ txt(stages[stage],560,525,24)
+}
