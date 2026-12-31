@@ -14,7 +14,11 @@
     "breakers/condor",
     "marvel/doctor-doom",
     "marvel/wolverine",
-    "marvel/thanos"
+    "marvel/thanos",
+    "kof/chang",
+    "kof/yashiro",
+    "kof/yamazaki",
+    "kof/leona"
   ],
   "stages": [
     "neon",

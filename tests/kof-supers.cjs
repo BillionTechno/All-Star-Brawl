@@ -5,10 +5,16 @@ for(const id of require('../catalog.json').characters.filter(id=>id.startsWith('
  const dir='../characters/'+id+'/'
  const clips=require(dir+'animations.json')
  for(const [key,move] of Object.entries(require(dir+'moves.json')))clips[key].push(move)
- const {moves,supers}=compile(require(dir+'character.json'),clips)
+ const {moves,supers,lowMoves,airMoves}=compile(require(dir+'character.json'),clips)
  assert.deepEqual(supers.map(m=>m?.cost),[75,75,75,100,100,100],id)
  const skills=[...moves.slice(1),...supers]
  const frames=['j','jj','jjj','k','kk','kkk'].map(k=>clips[k][1]).concat(skills.map(m=>m.frames))
+ if(['kof/chang','kof/yashiro','kof/yamazaki','kof/leona'].includes(id)){
+  for(const key of ['grab','slam','sling'])frames.push(clips[key][1])
+  skills.push(...lowMoves,...airMoves)
+  frames.push(...lowMoves.map(m=>m.frames),...airMoves.map(m=>m.frames))
+  assert.ok(clips.crouch[1].at(-1)[3]<clips.idle[1][0][3],id)
+ }
  const animations=frames.map(seq=>JSON.stringify(seq.map(f=>f.slice(0,4))))
  assert.equal(new Set(animations).size,animations.length,id)
  for(const m of skills){

@@ -1,6 +1,6 @@
 function superInput(p,k){
  const axis=(Number(held.has(k[1]))-Number(held.has(k[0])))*p.dir
- const sweep=p.hero.id>=6&&elapsed-p.downTime<.53&&p.turnTime>=p.downTime&&elapsed-p.turnTime<.23&&axis
+ const sweep=p.hero.extraNames[17]&&elapsed-p.downTime<.53&&p.turnTime>=p.downTime&&elapsed-p.turnTime<.23&&axis
  const base=held.has(k[8])||sweep?3:0
  p.downTime=-5
  const slot=base+(axis>0?1:axis<0?2:0)
@@ -61,14 +61,14 @@ window.onkeydown=e=>{
  if(book&&['ArrowRight','ArrowLeft','KeyA','KeyD'].includes(k)){e.preventDefault();if(!e.repeat)superPage=(superPage+(['ArrowRight','KeyD'].includes(k)?1:2))%3;return}
  if(k==='KeyH'||book){e.preventDefault();if(!e.repeat&&['KeyH','Escape','Enter'].includes(k))guide();return}
  if(phase==='ready'||phase==='home'){
- const d={KeyA:-1,ArrowLeft:-1,KeyD:1,ArrowRight:1,KeyW:-4,ArrowUp:-4,KeyS:4,ArrowDown:4}[k]
+ const d={KeyA:-1,ArrowLeft:-1,KeyD:1,ArrowRight:1,KeyW:-columns,ArrowUp:-columns,KeyS:columns,ArrowDown:columns}[k]
  const ok=['KeyJ','Enter','Space'].includes(k),back=k==='KeyK'||k==='Escape'
  if(!d&&!ok&&!back)return
  e.preventDefault();if(e.repeat)return
  if(phase==='home'){
  if(ok)acceptMenu()
  else if(back){settings=false;menu=0}
- else if(Math.abs(d)===4){menu=(menu+4+Math.sign(d))%4;beep(400)}
+ else if(Math.abs(d)===columns){menu=(menu+4+Math.sign(d))%4;beep(400)}
  else if(!settings&&menu===0)difficultyStep(d)
  }else if(ok)confirmChoice()
  else if(back)backStep()
@@ -97,9 +97,9 @@ window.onkeydown=e=>{
  const punch=n===3||n===4
  const chord=punch&&!player.y&&!player.attack?.hit&&held.has(keys[i][7-n])&&player.lastButton===7-n&&elapsed-player.buttonAt<.084
  if(punch){player.lastButton=chord?0:n;player.buttonAt=elapsed}
- const enhanced=player.hero.id>=6&&held.has(keys[i][player.dir===1?1:0])
+ const enhanced=player.hero.extraNames[17]&&held.has(keys[i][player.dir===1?1:0])
  const move=chord?14:punch?command(player,n,keys[i]):n===6||n===7?
- (player.y&&player.hero.id>=6?19:enhanced?17:12)+n-6:n===9?7:n
+ (player.y&&player.hero.extraNames[17]?19:enhanced?17:12)+n-6:n===9?7:n
  const input={n:move,slot:move===7?superInput(player,keys[i]):0,life:.29,axis:n===2?Number(held.has(keys[i][1]))-Number(held.has(keys[i][0])):0,low:!player.y&&held.has(keys[i][8])&&(move===3||move===4)}
  if(player.queue&&move!==14&&move!==5&&[2,3,4].includes(player.queue.n))player.buffer=input
  else{player.queue=input;player.buffer=null}

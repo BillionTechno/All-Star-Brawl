@@ -1,0 +1,152 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "force": 54,
+    "crouch": true
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "count": 1,
+    "force": 67,
+    "crouch": true
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "force": 165,
+    "crouch": true
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "count": 1,
+    "force": 300,
+    "crouch": true
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "diagonalJ": {
+    "name": "斜跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "diagonalK": {
+    "name": "斜跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "fJ": {
+    "name": "铁球粉碎击",
+    "damage": 15,
+    "end": 0.62,
+    "count": 1,
+    "crush": true
+  },
+  "fK": {
+    "name": "巨汉飞踹",
+    "damage": 13,
+    "end": 0.56,
+    "count": 1
+  },
+  "dJ": {
+    "name": "遁逃",
+    "damage": 12,
+    "end": 0.68,
+    "count": 1
+  },
+  "dK": {
+    "name": "铁球飞燕斩",
+    "damage": 16,
+    "end": 0.89,
+    "count": 2,
+    "lift": 520
+  },
+  "u": {
+    "name": "铁球大回转",
+    "damage": 19,
+    "end": 1.18,
+    "count": 5
+  },
+  "i": {
+    "name": "铁球旋风破",
+    "damage": 23,
+    "end": 1.12,
+    "count": 4,
+    "crush": true
+  },
+  "o": {
+    "name": "铁球大压杀",
+    "damage": 35,
+    "end": 1.42,
+    "count": 1,
+    "crush": true
+  },
+  "front": {
+    "name": "铁球暴走·翻滚",
+    "damage": 34,
+    "end": 1.82,
+    "count": 10,
+    "capture": true,
+    "lockAfter": 37
+  },
+  "rear": {
+    "name": "铁球暴走·扑地",
+    "damage": 36,
+    "end": 1.56,
+    "count": 5,
+    "capture": true,
+    "lockAfter": 26
+  },
+  "max": {
+    "name": "铁球暴走·重压",
+    "damage": 48,
+    "end": 2.52,
+    "count": 17,
+    "capture": true,
+    "lockAfter": 49
+  },
+  "maxFront": {
+    "name": "铁球暴走·旋身",
+    "damage": 47,
+    "end": 2.02,
+    "count": 12,
+    "capture": true,
+    "lockAfter": 22
+  },
+  "maxBack": {
+    "name": "飞燕大压杀",
+    "damage": 46,
+    "end": 1.85,
+    "count": 3,
+    "capture": true,
+    "lockAfter": 28
+  }
+}

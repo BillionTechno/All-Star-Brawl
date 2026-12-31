@@ -1,0 +1,152 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "force": 54,
+    "crouch": true
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "count": 1,
+    "force": 67,
+    "crouch": true
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "force": 165,
+    "crouch": true
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "count": 1,
+    "force": 300,
+    "crouch": true
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "diagonalJ": {
+    "name": "斜跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "diagonalK": {
+    "name": "斜跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "fJ": {
+    "name": "威武军刀",
+    "damage": 13,
+    "end": 0.52,
+    "count": 1
+  },
+  "fK": {
+    "name": "杀手钻",
+    "damage": 12,
+    "end": 0.46,
+    "count": 2
+  },
+  "dJ": {
+    "name": "月光锯",
+    "damage": 15,
+    "end": 0.52,
+    "count": 2,
+    "lift": 510
+  },
+  "dK": {
+    "name": "X 口径炮",
+    "damage": 15,
+    "end": 0.82,
+    "count": 2
+  },
+  "u": {
+    "name": "涡旋发射器",
+    "damage": 18,
+    "end": 0.84,
+    "count": 4
+  },
+  "i": {
+    "name": "粉碎者",
+    "damage": 22,
+    "end": 1.04,
+    "count": 3,
+    "crush": true
+  },
+  "o": {
+    "name": "V 字金锯",
+    "damage": 34,
+    "end": 1.58,
+    "count": 2,
+    "capture": true,
+    "lockAfter": 34
+  },
+  "front": {
+    "name": "重力风暴",
+    "damage": 35,
+    "end": 1.76,
+    "count": 5,
+    "capture": true,
+    "lockAfter": 26
+  },
+  "rear": {
+    "name": "旋转火花",
+    "damage": 33,
+    "end": 1.62,
+    "count": 4,
+    "capture": true,
+    "lockAfter": 21
+  },
+  "max": {
+    "name": "V 字金锯",
+    "damage": 46,
+    "end": 2.15,
+    "count": 6,
+    "capture": true,
+    "lockAfter": 36
+  },
+  "maxFront": {
+    "name": "重力风暴",
+    "damage": 47,
+    "end": 2.42,
+    "count": 11,
+    "capture": true,
+    "lockAfter": 26
+  },
+  "maxBack": {
+    "name": "旋转火花",
+    "damage": 46,
+    "end": 2.55,
+    "count": 14,
+    "capture": true,
+    "lockAfter": 21
+  }
+}

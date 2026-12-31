@@ -1,0 +1,152 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "force": 54,
+    "crouch": true
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "count": 1,
+    "force": 67,
+    "crouch": true
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "force": 165,
+    "crouch": true
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "count": 1,
+    "force": 300,
+    "crouch": true
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "diagonalJ": {
+    "name": "斜跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "diagonalK": {
+    "name": "斜跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "fJ": {
+    "name": "蛇使·中段",
+    "damage": 12,
+    "end": 0.58,
+    "count": 1
+  },
+  "fK": {
+    "name": "踢砂",
+    "damage": 11,
+    "end": 0.5,
+    "count": 1
+  },
+  "dJ": {
+    "name": "蛇使·上段",
+    "damage": 14,
+    "end": 0.61,
+    "count": 1,
+    "lift": 520
+  },
+  "dK": {
+    "name": "蛇使·下段",
+    "damage": 13,
+    "end": 0.63,
+    "count": 1
+  },
+  "u": {
+    "name": "制裁之匕首",
+    "damage": 18,
+    "end": 0.67,
+    "count": 1
+  },
+  "i": {
+    "name": "施虐",
+    "damage": 22,
+    "end": 0.89,
+    "count": 1,
+    "crush": true
+  },
+  "o": {
+    "name": "断头台",
+    "damage": 35,
+    "end": 1.56,
+    "count": 5,
+    "capture": true,
+    "lockAfter": 27
+  },
+  "front": {
+    "name": "射杀·乱打",
+    "damage": 34,
+    "end": 1.7,
+    "count": 7,
+    "capture": true,
+    "lockAfter": 29
+  },
+  "rear": {
+    "name": "射杀·乱踢",
+    "damage": 35,
+    "end": 1.95,
+    "count": 12,
+    "capture": true,
+    "lockAfter": 28
+  },
+  "max": {
+    "name": "断头台",
+    "damage": 46,
+    "end": 2.48,
+    "count": 16,
+    "capture": true,
+    "lockAfter": 31
+  },
+  "maxFront": {
+    "name": "射杀·爆破",
+    "damage": 47,
+    "end": 2.51,
+    "count": 16,
+    "capture": true,
+    "lockAfter": 28
+  },
+  "maxBack": {
+    "name": "射杀·蛇乱舞",
+    "damage": 48,
+    "end": 2.87,
+    "count": 22,
+    "capture": true,
+    "lockAfter": 29
+  }
+}

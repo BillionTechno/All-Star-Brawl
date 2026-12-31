@@ -1,0 +1,150 @@
+{
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "force": 54,
+    "crouch": true
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "count": 1,
+    "force": 67,
+    "crouch": true
+  },
+  "lowJJ": {
+    "name": "蹲重拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "force": 165,
+    "crouch": true
+  },
+  "lowKK": {
+    "name": "蹲重腿",
+    "damage": 12,
+    "end": 0.51,
+    "count": 1,
+    "force": 300,
+    "crouch": true
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "diagonalJ": {
+    "name": "斜跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 95,
+    "airAttack": true
+  },
+  "diagonalK": {
+    "name": "斜跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 185,
+    "airAttack": true
+  },
+  "fJ": {
+    "name": "喷气反击",
+    "damage": 13,
+    "end": 0.47,
+    "count": 1
+  },
+  "fK": {
+    "name": "滑步踢",
+    "damage": 12,
+    "end": 0.5,
+    "count": 1
+  },
+  "dJ": {
+    "name": "升龙决斗",
+    "damage": 16,
+    "end": 0.73,
+    "count": 2,
+    "lift": 540
+  },
+  "dK": {
+    "name": "敲大锤",
+    "damage": 16,
+    "end": 0.76,
+    "count": 1,
+    "crush": true
+  },
+  "u": {
+    "name": "飞弹强力锤",
+    "damage": 19,
+    "end": 0.84,
+    "count": 4
+  },
+  "i": {
+    "name": "闪光肘击",
+    "damage": 22,
+    "end": 0.76,
+    "count": 2,
+    "crush": true
+  },
+  "o": {
+    "name": "最终冲击",
+    "damage": 36,
+    "end": 1.24,
+    "count": 1,
+    "crush": true
+  },
+  "front": {
+    "name": "百万大锤蒸汽",
+    "damage": 34,
+    "end": 1.55,
+    "count": 6,
+    "capture": true,
+    "lockAfter": 23
+  },
+  "rear": {
+    "name": "双臂重炮",
+    "damage": 33,
+    "end": 1.09,
+    "count": 1,
+    "crush": true
+  },
+  "max": {
+    "name": "最终冲击",
+    "damage": 47,
+    "end": 1.47,
+    "count": 4,
+    "crush": true
+  },
+  "maxFront": {
+    "name": "百万大锤蒸汽",
+    "damage": 48,
+    "end": 3.08,
+    "count": 25,
+    "capture": true,
+    "lockAfter": 21
+  },
+  "maxBack": {
+    "name": "末日审判",
+    "damage": 46,
+    "end": 2.95,
+    "count": 21,
+    "capture": true,
+    "lockAfter": 14
+  }
+}

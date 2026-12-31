@@ -96,14 +96,14 @@ function backStep(){
  if(slot===0)return goHome()
  randomPick=false;showStep(slot-1);beep(250)
 }
-const cardWidth=116,cardHeight=67
+const columns=5,cardWidth=96,cardHeight=67
 function cardPosition(j){
- return [316+j%4*124,126+Math.floor(j/4)*75]
+ return [304+j%columns*(cardWidth+8),126+Math.floor(j/columns)*75]
 }
 function navigate(d){
  if(slot===2)return changeMap(stage+Math.sign(d))
- const old=randomPick?roster.length:picks[slot]
- selectCard(Math.abs(d)===4?(old+d+16)%16:old-old%4+(old%4+d+4)%4)
+ const old=randomPick?roster.length:picks[slot],size=roster.length+1
+ selectCard(Math.abs(d)===columns?(old+d+size)%size:old-old%columns+(old%columns+d+columns)%columns)
 }
 function selectCard(index){
  randomPick=index===roster.length
@@ -125,7 +125,7 @@ function selection(){
  else{
  const u=(elapsed-confirmedAt)/.6
  const pose=i<slot&&u<1?'taunt':undefined
- clip(i?770:0,72,350,275);showcase(p,x,335,id===2?1.02:1.18,pose,u);g.restore()
+ clip(i?770:0,72,350,275);showcase(p,x,335,id===2||id>=15?1.02:1.18,pose,u);g.restore()
  txt(p.hero.name,x,378,32);txt(p.hero.style,x,405,20,c)
  p.hero.ratings.forEach((rating,r)=>{
  txt(['速度','力量','射程'][r],x-85,432+r*25,18,white,'left')
@@ -143,11 +143,11 @@ function selection(){
  if(j<roster.length){
  const c=roster[j].color
  rect(x,y,cardWidth,46,gradient(y,46,c+'27',c+'86'))
- clip(x,y,cardWidth,46);g.translate(x+58,y-7);g.scale(.8,.8);portrait(j,-63,0);g.restore()
- txt(roster[j].name,x+58,y+63,17,white)
- }else{small('?',x+58,y+40,32,gold);txt('随机',x+58,y+63,17)}
+ clip(x,y,cardWidth,46);g.translate(x+48,y-7);g.scale(.8,.8);portrait(j,-63,0);g.restore()
+ txt(roster[j].name,x+48,y+63,17,white)
+ }else{small('?',x+48,y+40,32,gold);txt('随机',x+48,y+63,17)}
  if(locked||active){
- if(locked&&active){rect(x+75,y,41,23,blue);txt(label(1),x+95,y+18,16,ink)}
+ if(locked&&active){rect(x+55,y,41,23,blue);txt(label(1),x+75,y+18,16,ink)}
  const tag=locked?'1P':label(slot)
  rect(x,y,41,23,locked?red:side(slot));txt(tag,x+20,y+18,17,ink)
  }

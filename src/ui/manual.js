@@ -18,9 +18,8 @@ function superList(p,i,x){
 }
 function extraList(p,i,x){
  const two=i&&dual(),[j,k,u,v]=two?['1','2','4','5']:['J','K','U','I']
- const id=p.hero.id
  const items=[['近身 '+j+' + '+k,14,'无消耗'],['↓↙← + '+j,15,'重摔'],['↓↘→ + '+k,16,'可追击']]
- if(id>=6)items.push(['前 + '+u,17],['前 + '+v,18],['空中 '+u,19],['空中 '+v,20])
+ if(p.hero.extraNames[17])items.push(['前 + '+u,17],['前 + '+v,18],['空中 '+u,19],['空中 '+v,20])
  items.push([two?'0':'T',21,'可被打断'])
  items.forEach(([cmd,n,desc],index)=>{
  const y=118+index*44

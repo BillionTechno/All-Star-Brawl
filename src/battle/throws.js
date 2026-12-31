@@ -52,7 +52,7 @@ function extraAction(p,n){
  if(p.y||p.caught)return true
  if(p.attack)return false
  }else{
- if(p.hero.id<6||!!p.y!==(n>=19))return true
+ if(!p.hero.extraNames[n]||!!p.y!==(n>=19))return true
  if(a&&(!a.confirmed||!a.seq&&!a.airAttack||a.n>=19))return false
  }
  const cost=costs[n]||0,free=lab()&&!$('energy').selectedIndex
