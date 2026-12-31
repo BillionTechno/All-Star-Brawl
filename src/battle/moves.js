@@ -3,7 +3,7 @@ function superMoves(hero,clips){
  return superKeys.map((key,index)=>{
  if(!clips[key])return null
  const [m]=buildMoves(hero,clips,[key]),max=index>=3
- return {...m,max,cost:max?100:75,slot:index,name:(max?'MAX · ':'')+m.name}
+ return {...m,max,cost:max?200:100,slot:index,name:(max?'MAX · ':'')+m.name}
  })
 }
 const skillKeys=['o','fJ','fK','dJ','dK','u','i']

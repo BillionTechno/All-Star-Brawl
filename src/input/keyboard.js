@@ -93,6 +93,10 @@ function pressKey(i,n,k){
  held.add(k)
  const player=fighters[i]
  if(lab()){historyKeys.push(['←','→','↑','J','K','L','U','I','↓','O'][n]||'T');historyKeys=historyKeys.slice(-13);stats()}
+ if(n===5&&player.stun&&!player.guard){
+ if(!tryEscape(player)&&player.breakable&&player.hitAge>escapeWindow)player.escapeReady=Math.max(player.escapeReady,elapsed+.5)
+ return
+ }
  if(n===8){
  player.downTime=elapsed;player.turnTime=-5;player.dash=0;player.tap=null
  return

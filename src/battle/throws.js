@@ -11,7 +11,7 @@ function grabTick(p,q,a){
  if(!a.checked){
  a.checked=true
  const d=(q.x-p.x)*p.dir
- if(d<0||d>a.reach||q.y||q.down||q.roll||q.stun||q.caught||!q.hp){
+ if(d<0||d>a.reach||q.y||invulnerable(q)||q.roll||q.stun||q.caught||!q.hp){
  a.end=.41;return
  }
  a.holding=true;q.caught=p;q.guard=false;q.attack=null;q.dash=q.crouch=q.jumpV=q.push=q.vy=0
@@ -57,7 +57,7 @@ function extraAction(p,n){
  }
  const cost=costs[n]||0,free=lab()&&!$('energy').selectedIndex
  if(!free&&p.mp<cost){p.skill=.6;p.title='气不足 · 需要 '+cost;return true}
- if(cost)p.mp=free?100:p.mp-cost
+ if(cost)gain(p,free?maxMp:-cost)
  const m=extraMove(p.hero.id,n)
  p.attack={...m,n,t:0,frame:0,root:0,step:-1}
  if(m.dive){p.jumpV=255*p.dir;p.vy=Math.max(80,p.vy)}

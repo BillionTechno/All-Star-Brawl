@@ -4,8 +4,8 @@ const attacks={
  
 }
 
-const costs={12:25,13:40,7:75,17:35,18:50,19:25,20:40}
-const invulnerable=p=>p.roll>.115||p.down>0
+const costs={12:25,13:40,7:100,17:35,18:50,19:25,20:40}
+const invulnerable=p=>p.roll>.115||p.down>0||elapsed<p.safeUntil
 function normal(p,n,prev){
  const [,,,,j,k,jReach,kReach]=strings[p.hero.id]
  const seq=(prev?.seq||'')+(n===3?'J':'K'),finish=combos[p.hero.id].find(v=>v[0]===seq)
@@ -76,7 +76,7 @@ function action(p,n,low=false,axis=0,slot=0){
  if(!p.i||dual()){p.skill=.62;p.title='气不足 · 需要 '+cost}
  return true
  }
- if(cost)p.mp=unlimited?100:p.mp-cost
+ if(cost)gain(p,unlimited?maxMp:-cost)
  if(low){
  const seq=(follow?a.seq:'')+(n===3?'J':'K')
  const move=p.hero.lowMoves[n-3+(follow?2:0)]
@@ -99,7 +99,44 @@ function action(p,n,low=false,axis=0,slot=0){
  if(n===7){p.title=p.attack.name;p.skill=p.attack.end+.28;flash=.12;freeze=p.attack.max?.19:.12;beep(p.attack.max?970:740,.31)}
  return true
 }
-function gain(p,n){if(p.mp<100&&p.mp+n>=100)p.charged=elapsed;p.mp=Math.min(100,p.mp+n)}
+function gain(p,n){
+ const before=Math.floor(p.mp/100)
+ p.mp=Math.min(maxMp,p.mp+n)
+ if(before!==Math.floor(p.mp/100)){
+ p.previousStocks=before;p.stockTime=elapsed
+ if(p.mp===maxMp)p.charged=elapsed
+ }
+}
+const perfectWindow=.1,escapeWindow=.25
+function canEscape(p){
+ const q=fighters[1-p.i]
+ return p.breakable&&p.hp>0&&p.stun>0&&!p.down&&!p.caught&&!p.guard&&p.hitAge<=escapeWindow&&
+ p.escapeMeter>=100&&elapsed>=p.escapeReady&&q.attack?.n!==7&&!q.attack?.holding
+}
+function tryEscape(p){
+ if(!canEscape(p))return false
+ const perfect=p.hitAge<=perfectWindow
+ p.escapeMeter-=perfect?75:100;p.escapeReady=elapsed+8
+ separateFighters(p,perfect,false)
+ return true
+}
+function separateFighters(p,perfect,automatic){
+ const q=fighters[1-p.i],dir=q.x>=p.x?1:-1
+ p.breakable=p.launched=false
+ p.stun=p.down=p.vy=p.jumpV=p.airHits=0
+ p.safeUntil=elapsed+(perfect?.6:.4)
+ p.queue=p.buffer=q.queue=q.buffer=q.attack=null
+ q.combo=q.chain=q.dash=q.skill=q.jumpV=0
+ q.breakable=q.guard=false;q.hitAge=0
+ q.stun=perfect?.5:.3
+ const distance=perfect?320:200,room=dir>0?1072-q.x:q.x-48
+ q.push=dir*distance*7
+ p.push=-dir*Math.max(0,distance-room)*7
+ shots=shots.filter(s=>s.p!==q)
+ p.title=automatic?'连击保护':perfect?'完美解围':'解围';p.skill=.75
+ p.burst=.24;p.impact={x:p.x,y:floor+p.y-90,c:perfect?gold:'#60e5ff',power:perfect?2.4:1.8}
+ freeze=perfect?.13:.075;shake=perfect?16:10;beep(perfect?920:530,.23)
+}
 function hit(p,q,a,x,y){
  if(invulnerable(q)||q.caught&&q.caught!==p)return
  if(q.attack?.web&&q.attack.t>=.05&&q.attack.t<.56&&!a.grab&&a.n!==7){
@@ -112,14 +149,16 @@ function hit(p,q,a,x,y){
  const defended=q.guard
  if(!block){q.guard=false;q.crouch=0;q.jumpV=q.jumpSpeed=0}
  const air=q.launched&&q.y<0
- const damage=block?(a.n>=6?2:0):air&&!ult?Math.ceil(a.dmg*.75):a.dmg
+ const count=p.chain>0&&(q.stun||air)&&!defended?p.combo+1:1
+ const scale=count>=10?.7:count>=7?.8:count>=4?.9:1
+ const damage=block?(a.n>=6?1:0):Math.ceil(a.dmg*(ult?Math.max(.8,scale):air?Math.min(.75,scale):scale))
  if(!block&&(a.counter||a.crush&&defended)){p.call=a.counter?'COUNTER':'BREAK';p.callUntil=elapsed+.55}
  if(!block&&a.counter&&!ult){p.title='反击';p.skill=.55}
  if(!block){a.confirmed=true;if(a.origin)a.origin.confirmed=true}
  q.hp=Math.max(lab()?1:0,q.hp-damage)
  if(!block){
- if(!q.stun&&!air)p.chain=0
- p.total=(p.chain>0?p.total:0)+damage
+ p.total=(count>1?p.total:0)+damage
+ q.escapeMeter=Math.min(100,q.escapeMeter+(count>=10?12:count>=6?8:4))
  }
  const starter=p.hero.route.slice(0,2).includes(a.n)
  q.stun=block?.12:a.n===3?(a.second?.19:.28):starter?.43:.36;q.push=Math.sign(q.x-p.x)*(block?105:starter?72:a.force)
@@ -147,16 +186,22 @@ function hit(p,q,a,x,y){
  }
  if(q.down>0)q.launched=false
  q.reaction=a.n===3||a.lift?1:0;q.hitAge=0
- q.attack=null;gain(q,block?4:10)
+ if(!block&&!ult&&!q.down&&!a.grab)q.stun*=count>=10?.75:count>=6?.9:1
+ q.breakable=!block&&!ult&&!a.grab&&count>=3
+ q.attack=null
+ const source=a.origin||a
+ const earned=Math.min(block?3:5,15-(source.meterGiven||0))
+ gain(q,earned);source.meterGiven=(source.meterGiven||0)+earned
  if(q.i&&!dual()&&!lab()){
  q.plan=null;q.move=0;q.block=0;q.riposte=block?.42:0;q.ai=0
  }
- if(!block){if(!costs[a.n])gain(p,14);p.combo=p.chain>0?p.combo+1:1;p.peak=Math.max(p.peak||0,p.combo);p.chain=.69;if(final){q.vy=a.pillar?-740:p.hero.id===3?-680:-400;q.push=p.dir*(a.max?745:510)}}
+ if(!block){if(!costs[a.n])gain(p,8);p.combo=count;p.peak=Math.max(p.peak||0,p.combo);p.chain=.69;if(final){q.vy=a.pillar?-740:p.hero.id===3?-680:-400;q.push=p.dir*(a.max?745:510)}}
  if(lab()&&!block){best=Math.max(best,p.total);stats()}
  freeze=block?.04:a.frames&&a.step<a.count-1?.033:ult?(final?.17:.043):a.dmg>=11?.094:.065
  shake=block?3:final?23:a.dmg>=11?12:7
  q.burst=.24;q.impact={x,y,c:block?'#aaffff':p.color,power:block?.5:final?1.8:a.dmg>=11?1.2:.84}
  if(!block)beep(final?95:120,final?.33:.18)
+ if(!block&&count>=15&&q.hp&&(!ult||final))separateFighters(q,false,true)
  beep(block?580:165,.13)
  if(audio?.state==='running'){
  const length=final?.24:block?.05:.105

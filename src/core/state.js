@@ -1,3 +1,4 @@
+const maxHp=150,maxMp=300,roundTime=90
 let loaded=false
 const roster=catalog.characters
 const combos=roster.map(h=>h.combos),strings=combos.map(c=>c[0])

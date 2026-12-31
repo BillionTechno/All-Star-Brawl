@@ -48,7 +48,7 @@ function spriteFrame(p){
  return best
  }else if(p.y<0){key='jump';t=.5+p.vy/1650}
  else if(p.walk||p.dash){key='run';loop=true;t=p.travel/p.hero.stride}
- else if(p.mp===100&&clips.charge&&elapsed-p.charged<.8){key='charge';t=(elapsed-p.charged)/.8}
+ else if(p.mp===maxMp&&clips.charge&&elapsed-p.charged<.8){key='charge';t=(elapsed-p.charged)/.8}
  else {loop=true;t=(elapsed*1000+p.i*185)/clips.idle[1][clips.idle[1].length-1][6]}
  const frames=clips[key][1],ms=frames[frames.length-1][6]*(loop?t%1:Math.max(0,Math.min(1,t)))
  return frames.find(f=>f[6]>ms)||frames[frames.length-1]

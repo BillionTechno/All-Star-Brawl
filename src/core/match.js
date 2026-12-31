@@ -6,14 +6,16 @@ function stats(){
 function practice(){
  $('lab').hidden=false
  setup();phase='play';book=false
- fighters[0].x=507;fighters[1].x=613;fighters[0].mp=100
+ fighters[0].x=507;fighters[1].x=613;fighters[0].mp=maxMp
  historyKeys=[];stats();$('start').textContent='暂停'
 }
 $('again').onclick=()=>{if(lab()&&phase!=='ready')practice()}
 $('dummy').onchange=()=>{if(lab()&&phase!=='ready')practice()}
-function setup(){
- fighters=[0,1].map(i=>({i,x:i?828:292,y:0,vy:0,dir:i?-1:1,hp:100,bar:100,mp:25,stun:0,jumpV:0,jumpSpeed:0,crouch:0,guard:false,push:0,walk:0,attack:null,combo:0,chain:0,ai:0,plan:null,riposte:0,move:0,block:0,dash:0,cool:0,tap:null,queue:null,hero:roster[picks[i]],color:roster[picks[i]].color,turnTime:-5,downTime:-5,skill:0,roll:0,recover:0,evade:0,burst:0,travel:0,land:0,down:0,hitAge:0,buffer:null,total:0,airHits:0,launched:false}))
- shots=[];fx=[];clock=60;freeze=shake=flash=0;held.clear()
+function setup(previousRound){
+ fighters=[0,1].map(i=>({i,x:i?828:292,y:0,vy:0,dir:i?-1:1,hp:maxHp,bar:maxHp,mp:previousRound?.[i].mp??25,
+ escapeMeter:Math.max(50,previousRound?.[i].escapeMeter??100),escapeReady:0,safeUntil:0,breakable:false,
+ stun:0,jumpV:0,jumpSpeed:0,crouch:0,guard:false,push:0,walk:0,attack:null,combo:0,chain:0,ai:0,plan:null,riposte:0,move:0,block:0,dash:0,cool:0,tap:null,queue:null,hero:roster[picks[i]],color:roster[picks[i]].color,turnTime:-5,downTime:-5,skill:0,roll:0,recover:0,evade:0,burst:0,travel:0,land:0,down:0,hitAge:0,buffer:null,total:0,airHits:0,launched:false}))
+ shots=[];fx=[];clock=roundTime;freeze=shake=flash=0;held.clear()
 }
 function reset(home=false){resources.reset(home===true);randomPick=false;confirmedAt=-9;best=0;historyKeys=[];$('lab').hidden=true;book=false;slot=0;round=1;wins=[0,0];setup();phase='ready';if(lab())stats();showStep(0);$('second').hidden=!dual();$('tips').hidden=dual()}
 function start(){

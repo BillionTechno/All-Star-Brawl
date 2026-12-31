@@ -6,7 +6,7 @@ for(const id of require('../catalog.json').characters.filter(id=>id.startsWith('
  const clips=require(dir+'animations.json')
  for(const [key,move] of Object.entries(require(dir+'moves.json')))clips[key].push(move)
  const {moves,supers,lowMoves,airMoves}=compile(require(dir+'character.json'),clips)
- assert.deepEqual(supers.map(m=>m?.cost),[75,75,75,100,100,100],id)
+ assert.deepEqual(supers.map(m=>m?.cost),[100,100,100,200,200,200],id)
  const skills=[...moves.slice(1),...supers]
  const frames=['j','jj','jjj','k','kk','kkk'].map(k=>clips[k][1]).concat(skills.map(m=>m.frames))
  if(['kof/chang','kof/yashiro','kof/yamazaki','kof/leona'].includes(id)){

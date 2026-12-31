@@ -37,7 +37,7 @@ function manual(){
  txt((i?dual()?'2P':lab()?'木桩':'CPU':'1P')+'   '+p.hero.name,x,78,24,p.color,'left')
  if(superPage===2){extraList(p,i,x);return}
  if(superPage){superList(p,i,x);return}
- txt((i&&dual()?'6':'O')+'   '+p.hero.moves[0].name+'   75 气',x+214,78,18,p.color,'left')
+ txt((i&&dual()?'6':'O')+'   '+p.hero.moves[0].name+'   '+p.hero.supers[0].cost+' 气',x+214,78,18,p.color,'left')
  combos[p.hero.id].forEach(([seq,name,type],j)=>{
  let y=116+31*j
  txt(keySeq(p,seq).split('').join(' › '),x,y,19,'#ffda84','left')

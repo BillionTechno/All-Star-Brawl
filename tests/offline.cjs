@@ -38,6 +38,45 @@ async function run(channel,input){
  await press('j');await p.waitForFunction(()=>phase==='play')
  await press('Escape');assert.equal(await p.evaluate(()=>phase),'pause')
  await press('Escape')
+ await p.evaluate(()=>{
+ const check=(ok,name)=>{if(!ok)throw Error(name)}
+ setup()
+ let [a,b]=fighters
+ check(clock===90&&a.hp===150&&a.mp===25&&b.escapeMeter===100,'initial stats')
+ a.mp=0;b.mp=283;a.escapeMeter=15;b.escapeMeter=83
+ phase='result';delay=0;tick(.008)
+ ;[a,b]=fighters
+ check(phase==='intro'&&a.mp===0&&b.mp===283&&a.escapeMeter===50&&b.escapeMeter===83,'carry')
+ phase='play'
+ const strike=()=>hit(a,b,{n:3,dmg:10,force:10},0,0)
+ const escape=()=>{for(const type of ['keydown','keyup'])window.dispatchEvent(new KeyboardEvent(type,{code:'Digit3'}))}
+ strike();strike();escape()
+ check(a.combo===2&&a.mp===16&&b.mp===293&&b.stun>0,'early input')
+ b.escapeMeter=100;strike()
+ b.y=-50;b.launched=true;a.attack={n:7}
+ escape();check(b.stun>0,'super lock')
+ a.attack={n:3};escape()
+ check(!a.attack&&!a.combo&&!b.stun&&!b.launched&&b.escapeMeter===25&&invulnerable(b),'perfect air escape')
+ strike();check(b.hp===120,'escape immunity')
+ setup();[a,b]=fighters
+ strike();strike();strike();b.hitAge=.18;escape()
+ check(!b.stun&&b.escapeMeter===0&&a.stun===.3,'normal escape')
+ setup();[a,b]=fighters;b.escapeMeter=0
+ for(let i=1;i<=15;i++){
+ strike()
+ if(i===6)check(b.stun===.28*.9&&b.escapeMeter===28,'six hits')
+ if(i===10)check(b.stun===.28*.75&&b.hp===62,'ten hits')
+ }
+ check(a.peak===15&&!a.combo&&b.hp===27&&!b.stun&&invulnerable(b),'automatic escape')
+ setup();[a,b]=fighters
+ strike();strike();strike();b.hitAge=.12
+ const random=Math.random
+ try{
+ Math.random=()=>.5
+ mode.selectedIndex=1;cpu(b,a,.008);check(b.stun>0,'easy delay')
+ mode.selectedIndex=2;cpu(b,a,.008);check(!b.stun,'hard escape')
+ }finally{Math.random=random;mode.selectedIndex=3}
+ })
  await p.selectOption('#mode',{index:4});await ready()
  await p.waitForFunction(()=>cv.parentElement.dataset.page==='ready')
  const box=await p.locator('canvas').boundingBox()
@@ -53,7 +92,7 @@ async function run(channel,input){
  await click(842,412);await click(560,516)
  await p.waitForFunction(()=>phase==='play')
  assert.deepEqual(await p.evaluate(()=>[stage,...picks]),[4,0,1])
- await press('r','j');await p.waitForFunction(()=>fighters[1].hp<100)
+ await press('r','j');await p.waitForFunction(()=>fighters[1].hp<150)
  for(const id of [0,1,2,3,4,5,6,7,8,12,13,14,15,16,17,18]){
  await p.evaluate(()=>reset());await ready()
  await p.evaluate(id=>{
@@ -70,12 +109,14 @@ async function run(channel,input){
  for(let frame=0;(a.attack||shots.length)&&frame<500;frame++){
  tick(.008)
  // Practice restores health after hitstun, sometimes before recovery ends.
- damage=Math.max(damage,100-q.hp)
+ damage=Math.max(damage,150-q.hp)
  }
- return [100-a.mp,a.combo===m.count,damage===m.damage]
+ let expected=0
+ for(let j=0;j<m.count;j++)expected+=Math.ceil(strikeDamage(m,j)*(j<3?1:j<6?.9:.8))
+ return [300-a.mp,a.peak===m.count&&(m.count<15?a.combo===m.count:a.combo===0&&q.title==='连击保护'),damage===expected]
  })
  })
- assert.deepEqual(results,[75,75,75,100,100,100].map(cost=>[cost,true,true]),'supers '+id)
+ assert.deepEqual(results,[100,100,100,200,200,200].map(cost=>[cost,true,true]),'supers '+id)
  }
  await p.locator('#home').click()
  assert(await p.evaluate(()=>!arcade.some(a=>a.full)&&land.filter(Boolean).length===1))

@@ -16,7 +16,7 @@ function tick(dt){
  if(delay<=0){
  if(phase==='intro')phase='play'
  else if(Math.max(...wins)>=2){phase='end';$('start').textContent='重新选人'}
- else{round++;setup();phase='ready';start()}
+ else{round++;setup(fighters);phase='ready';start()}
  }
  return
  }
@@ -25,6 +25,7 @@ function tick(dt){
  for(let p of fighters){
  const q=fighters[1-p.i],k=keys[p.i],bot=p.i&&!dual()
  p.down=Math.max(0,p.down-dt);p.land-=dt;p.hitAge+=dt;
+ p.escapeMeter=Math.min(100,p.escapeMeter+dt)
  p.roll=Math.max(0,p.roll-dt);p.recover-=dt;p.burst-=dt;p.skill-=dt;p.cool-=dt;if(p.cool<.37||p.stun||p.guard||p.attack)p.dash=0;
  p.stun=Math.max(0,p.stun-dt);p.chain-=dt;p.block-=dt;p.ai-=dt;p.bar=Math.max(p.hp,p.bar-dt*28)
  if(!p.y&&!p.roll&&!p.attack&&!p.stun)p.dir=p.x<q.x?1:-1
@@ -32,7 +33,7 @@ function tick(dt){
  let stance=$('dummy').selectedIndex
  p.block=stance===4||stance===1||stance===2&&q.chain>0?1:0
  if(stance===3&&!p.y&&!p.stun)action(p,2)
- if(q.chain<=0&&!p.stun&&!p.y&&!p.down)p.hp=p.bar=100
+ if(q.chain<=0&&!p.stun&&!p.y&&!p.down)p.hp=p.bar=maxHp
  }else if(bot)cpu(p,q,dt)
  if(p.queue){p.queue.life-=dt;if(p.queue.life<0||action(p,p.queue.n,p.queue.low,p.queue.axis||Number(held.has(k[1]))-Number(held.has(k[0])),p.queue.slot)){p.queue=p.buffer;p.buffer=null}}
  let move=bot?p.move:Number(held.has(k[1]))-Number(held.has(k[0]))

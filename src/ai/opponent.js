@@ -1,9 +1,13 @@
 function cpu(p,q,dt){
  const l=[1,0,2][mode.selectedIndex],d=Math.abs(q.x-p.x),a=p.attack
  p.riposte-=dt
+ if(p.breakable&&p.hitAge>=[.21,.145,.075][l]&&canEscape(p)){
+ if(Math.random()<[.15,.38,.68][l])tryEscape(p)
+ else p.breakable=false
+ }
  if(p.stun||p.down||p.roll){p.move=0;return}
  const air=q.launched&&q.y<0&&q.airHits<3
- const finish=p.mp<75?null:p.hero.supers.filter(m=>m&&p.mp>=m.cost&&d<m.reach)
+ const finish=p.mp<100?null:p.hero.supers.filter(m=>m&&p.mp>=m.cost&&d<m.reach)
  const canFinish=finish?.length
  const go=n=>{
  p.block=0;p.move=0
@@ -14,7 +18,7 @@ function cpu(p,q,dt){
  if(!a.confirmed||a.n===7||a.thought||a.t<a.wind+[.125,.09,.062][l])return
  a.thought=true
  if(Math.random()>[.43,.78,.96][l])return
- if(canFinish&&(q.hp<35||Math.random()<.45)){go(7);return}
+ if(canFinish&&(q.hp<maxHp*.35||Math.random()<.45)){go(7);return}
  if(air&&d<192){
  if(!p.y&&!q.airHits&&q.vy< -215&&Math.random()<.34)go(2)
  else go(q.airHits===2?4:3)
@@ -22,7 +26,7 @@ function cpu(p,q,dt){
  }
  if(!a.seq||q.down)return
  if(a.seq.length<3&&p.plan?.startsWith(a.seq)){
- if(a.seq.length===2&&p.mp>=40&&p.mp<85&&Math.random()<.24){go(13);return}
+ if(a.seq.length===2&&p.mp>=40&&p.mp<100&&Math.random()<.24){go(13);return}
  go(p.plan[a.seq.length]==='J'?3:4);return
  }
  if(a.seq.length<3||d<165)go(p.mp>=25&&Math.random()<.5?12:p.hero.route[1])
@@ -55,9 +59,9 @@ function cpu(p,q,dt){
  if(p.attack)p.attack.counter=true
  return
  }
- if(canFinish&&!q.guard&&(q.hp<=32||Math.random()<.14)){go(7);return}
+ if(canFinish&&!q.guard&&(q.hp<=maxHp*.32||Math.random()<.14)){go(7);return}
  if(d>145){
- if(p.mp>=25&&p.mp<85&&Math.random()<.17){
+ if(p.mp>=25&&p.mp<100&&Math.random()<.17){
  const n=p.mp>=40&&Math.random()<.45?13:12
  const m=p.hero.moves[n-7]
  if(m.shot||d<m.reach){go(n);return}
