@@ -30,12 +30,31 @@ main[data-page=home]{width:min(100vw,196vh)}
 dialog{width:min(760px,85vw);max-height:75vh;color:white;background:#10132a;border:3px solid gold}
 dialog::backdrop{background:#06081bce}pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:900px){header h1,footer #tips{display:none}nav{gap:3px}button,select{font-size:14px}}
+#linkGame{width:min(520px,85vw);padding:24px;font:17px/1.6 Arc,sans-serif}
+#linkGame h2{margin:0;color:#ffd450}#linkGame p{margin:12px 0}
+#linkGame textarea{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:10px;background:#080b1c;border:1px solid #535983;color:#ddd;font:13px monospace;resize:vertical}
+#linkGame button,#linkGame select{margin:4px 6px 4px 0}
+#linkGame button:disabled{opacity:.5;cursor:default}
+#linkGame .primary{background:#ffcc45;color:#080b1c}
+#peerStatus,#netStatus{color:#56efff}
+#linkGame small{display:block;color:#babdd6;margin-top:10px}
+body:has(#netStatus:not([hidden])) #second{display:none}
 </style>
 <main data-page="home"><header><h1>全明星大乱斗 <em>ALL-STAR BRAWL</em></h1>
-<nav><button id="home">主菜单</button><button id="full">全屏</button><select id="mode" aria-label="模式"><option>人机 · 普通</option><option>人机 · 简单</option><option>人机 · 困难</option><option>本地双人</option><option>练习模式</option></select><button id="sound">音效关</button><button id="guide">出招表</button><button id="reset">选人</button><button id="start">开始对战</button></nav></header>
+<nav><span id="netStatus" hidden></span><button id="home">主菜单</button><button id="full">全屏</button><select id="mode" aria-label="模式"><option>人机 · 普通</option><option>人机 · 简单</option><option>人机 · 困难</option><option>本地双人</option><option>练习模式</option></select><button id="sound">音效关</button><button id="guide">出招表</button><button id="reset">选人</button><button id="start">开始对战</button></nav></header>
 <canvas width="2240" height="1120" aria-label="横版格斗游戏，回车开始，Esc 暂停"></canvas>
-<footer><div class="keys"><strong>1P</strong><kbd>A D</kbd>移动 <kbd>W</kbd>跳 <kbd>J</kbd>拳 <kbd>K</kbd>踢 <kbd>后</kbd>格挡 <kbd>L</kbd>闪避 <kbd>U</kbd>25 气 <kbd>I</kbd>40 气 <kbd>O</kbd>超必杀 <kbd>S + O</kbd>MAX</div>
+<footer><div class="keys"><strong id="localSide">1P</strong><kbd>A D</kbd>移动 <kbd>W</kbd>跳 <kbd>J</kbd>拳 <kbd>K</kbd>踢 <kbd>后</kbd>格挡 <kbd>L</kbd>闪避 <kbd>U</kbd>25 气 <kbd>I</kbd>40 气 <kbd>O</kbd>超必杀 <kbd>S + O</kbd>MAX</div>
 <div id="tips">J+K 近身投 · T 挑衅 · H 出招表 · Esc 暂停</div>
 <div class="keys" id="second" hidden><strong>2P</strong><kbd>← →</kbd>移动 <kbd>↓</kbd>蹲 <kbd>↑</kbd>跳 <kbd>1</kbd>拳 <kbd>2</kbd>踢 <kbd>后</kbd>挡 <kbd>3</kbd>闪避 <kbd>4</kbd>25 气 <kbd>5</kbd>40 气 <kbd>6</kbd>必杀 <kbd>1+2</kbd>投</div></footer><div id="lab" hidden><select id="dummy" aria-label="木桩行为"><option>木桩 · 站立</option><option>木桩 · 站防</option><option>木桩 · 受击后防御</option><option>木桩 · 跳跃</option><option>木桩 · 蹲防</option></select><select id="energy" aria-label="练习气量"><option>无限气</option><option>实战扣气</option></select><button id="again">R 重置</button><span id="stats"></span><kbd id="history">等待输入</kbd></div></main><dialog id="credits"><form method="dialog"><button>关闭</button></form><pre>CREDITS</pre></dialog>
+<dialog id="linkGame">
+<h2>好友联机</h2>
+<p id="peerStatus" role="status"></p>
+
+<button class="primary" id="invite">创建邀请</button><button id="join">加入对战</button>
+<div id="outgoing" hidden><textarea id="localSDP" readonly rows="3" aria-label="发给好友的信息"></textarea><button id="copySDP">复制</button></div>
+<div id="incoming" hidden><textarea id="remoteSDP" rows="4" maxlength="65536" aria-label="好友发来的信息"></textarea><button class="primary" id="applySDP"></button></div>
+<small>仅与信任的好友交换信息，其中可能包含网络地址。请保持页面打开。</small>
+<button id="leaveNet">返回主菜单</button>
+</dialog>
 <!-- GAME -->
 </html>

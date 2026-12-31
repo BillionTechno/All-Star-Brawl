@@ -128,6 +128,9 @@ const resources=(()=>{
   txt(error.message.slice(0,82),560,278,20)
   txt('J  重试     Esc  主菜单',560,350,22,gold)
  }
- return {boot,reset,step,titlePair,stage:stageChanged,canStart,loading,showError,
+ function loadDuel(done){
+  invalidate();run(prepare,true,done)
+ }
+ return {loadDuel,boot,reset,step,titlePair,stage:stageChanged,canStart,loading,showError,
   get waiting(){return waiting},get error(){return error},retry:()=>retry?.()}
 })()

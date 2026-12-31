@@ -9,7 +9,7 @@ function output(p,data){
 }
 const order=['core/state','ui/canvas','audio/sound','battle/moves','animation/fighters','animation/stages',
  'battle/skills','battle/throws','battle/attacks','ai/opponent','core/simulation','ui/menus','ui/manual',
- 'ui/hud','animation/render','core/resources','core/match','input/keyboard','core/main']
+ 'ui/hud','animation/render','core/resources','core/match','input/keyboard','core/online','core/main']
 const manifest=json('catalog.json')
 const series=new Map()
 manifest.characters.forEach((path,id)=>{

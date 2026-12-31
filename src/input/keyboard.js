@@ -17,18 +17,21 @@ function command(p,n,k){
 }
 cv.onclick=e=>{
  if(!loaded)return
+ if(online.active&&!online.selecting)return online.control()
  if(resources.error){resources.retry();return}
  if(resources.waiting)return
  const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*1120/b.width,y=(e.clientY-b.top)*560/b.height
  if(book){if(y>505)guide();else superPage=(superPage+(x>560?1:2))%3;return}
  if(phase==='home'){
- if(x>376&&x<744&&y>=224&&y<448){menu=Math.floor((y-224)/56);acceptMenu()}
- else if(!settings&&!menu&&y>=448&&y<510)difficultyStep(x>560?1:-1)
+ const top=settings?224:191
+ if(x>376&&x<744&&y>=top&&y<top+(settings?4:5)*56){menu=Math.floor((y-top)/56);acceptMenu()}
+ else if(!settings&&!menu&&y>=471&&y<510)difficultyStep(x>560?1:-1)
  return
  }
  if(phase==='intro'){delay=Math.min(.42,delay);return}
  if(phase!=='ready')return start()
  if(slot===2){
+ if(online.selecting&&(online.guest||online.starting))return
  if(y>378&&y<498&&x>22&&x<1102)changeMap(Math.floor((x-22)/180))
  else if(y>510&&x<400)backStep()
  else confirmChoice()
@@ -39,16 +42,20 @@ cv.onclick=e=>{
  if(x>=left&&x<left+cardWidth&&y>=top&&y<top+cardHeight)return selectCard(j)
  }
  if(y>=428&&y<481&&x>412&&x<708)confirmChoice()
- else if(y>510){if(x>720)guide();else backStep()}
+ else if(y>510){if(online.selecting)return
+ if(x>720)guide();else backStep()}
 }
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-$('home').onclick=goHome
+$('home').onclick=()=>online.active?online.leave():goHome()
+$('start').onclick=()=>online.active&&!online.selecting?online.control(false):confirmChoice()
 
 $('reset').onclick=mode.onchange=reset
 const keys=[['KeyA','KeyD','KeyW','KeyJ','KeyK','KeyL','KeyU','KeyI','KeyS','KeyO'],['ArrowLeft','ArrowRight','ArrowUp','Digit1','Digit2','Digit3','Digit4','Digit5','ArrowDown','Digit6']]
 const code=e=>e.code.replace('Numpad','Digit')
 window.onkeydown=e=>{
- if(!loaded||$('credits').open)return
+ if(!loaded||$('credits').open||$('linkGame').open)return
+ if(online.active&&!online.selecting)return online.key(e,true)
+ if(online.selecting&&(resources.waiting||resources.error||e.code==='KeyH'))return
  if(resources.error||resources.waiting){
  if(e.code==='Escape')goHome()
  else if(resources.error&&['KeyJ','Enter'].includes(e.code))resources.retry()
@@ -68,7 +75,7 @@ window.onkeydown=e=>{
  if(phase==='home'){
  if(ok)acceptMenu()
  else if(back){settings=false;menu=0}
- else if(Math.abs(d)===columns){menu=(menu+4+Math.sign(d))%4;beep(400)}
+ else if(Math.abs(d)===columns){const count=settings?4:5;menu=(menu+count+Math.sign(d))%count;beep(400)}
  else if(!settings&&menu===0)difficultyStep(d)
  }else if(ok)confirmChoice()
  else if(back)backStep()
@@ -79,12 +86,16 @@ window.onkeydown=e=>{
  for(let i=0;i<(dual()?2:1);i++){
  let n=k===(i?"Digit0":"KeyT")?21:keys[i].indexOf(k);if(n<0)continue
  e.preventDefault();if(e.repeat||phase!=='play')return
+ pressKey(i,n,k)
+ }
+}
+function pressKey(i,n,k){
  held.add(k)
  const player=fighters[i]
  if(lab()){historyKeys.push(['←','→','↑','J','K','L','U','I','↓','O'][n]||'T');historyKeys=historyKeys.slice(-13);stats()}
  if(n===8){
  player.downTime=elapsed;player.turnTime=-5;player.dash=0;player.tap=null
- continue
+ return
  }
  if(n<2){player.turn=(n?1:-1)*player.dir;player.turnTime=elapsed}
  if(n<2){
@@ -104,7 +115,6 @@ window.onkeydown=e=>{
  if(player.queue&&move!==14&&move!==5&&[2,3,4].includes(player.queue.n))player.buffer=input
  else{player.queue=input;player.buffer=null}
  }
- }
 }
-window.onkeyup=e=>held.delete(code(e))
-window.onblur=()=>{held.clear();if(!book&&(phase==='play'||phase==='intro'))start()}
+window.onkeyup=e=>online.active&&!online.selecting?online.key(e,false):held.delete(code(e))
+window.onblur=()=>{if(online.active)return online.blur();held.clear();if(!book&&(phase==='play'||phase==='intro'))start()}

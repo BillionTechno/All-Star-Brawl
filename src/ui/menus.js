@@ -63,17 +63,17 @@ function titleScreen(){
  showcase({hero,i},i?902:183,477,hero.id===6?1.53:1.43)
  }
  logo(122+Math.sin(elapsed*2)*3,.94)
- const opts=settings?['音效    '+(audio?.state==='running'?'开启':'关闭'),'全屏显示','素材署名','返回主菜单']:['街机对战','双人对战','练习模式','游戏设置']
- const sub=settings?['SOUND','SCREEN','CREDITS','BACK']:['ARCADE','VERSUS','TRAINING','OPTIONS']
- for(let i=0;i<4;i++){
- let active=menu===i,y=224+i*56,x=active?379:389,w=active?362:342
+ const opts=settings?['音效    '+(audio?.state==='running'?'开启':'关闭'),'全屏显示','素材署名','返回主菜单']:['街机对战','双人对战','练习模式','好友联机','游戏设置']
+ const sub=settings?['SOUND','SCREEN','CREDITS','BACK']:['ARCADE','VERSUS','TRAINING','ONLINE','OPTIONS']
+ for(let i=0;i<opts.length;i++){
+ let active=menu===i,y=(settings?224:191)+i*56,x=active?379:389,w=active?362:342
  panel(x,y+5,w,47,active?'#ca382a':'#29284d')
  panel(x,y,w,47,active?gold:'#0c1028f2')
  txt(opts[i],x+49,y+33,25,active?ink:white,'left')
  small(sub[i],x+w-24,y+29,11,active?ink:'#9aabd3','right')
  if(active)txt('▶',x+24+Math.sin(elapsed*7)*3,y+32,22,ink)
  }
- if(!settings&&menu===0)txt('◀   '+['普通','简单','困难'][difficulty]+'   ▶',560,483,22,gold)
+ if(!settings&&menu===0)txt('◀   '+['普通','简单','困难'][difficulty]+'   ▶',560,496,20,gold)
  footer(settings?'↑ ↓  选择     J  确认     K  返回':'W S  选择     A D  难度     J  开始     H  出招表')
 }
 function goHome(){
@@ -85,14 +85,16 @@ function acceptMenu(){
  if(menu===0)$('sound').click()
  if(menu===1)$('full').click()
  if(menu===2)$('credits').showModal()
- if(menu===3){settings=false;menu=3}
+ if(menu===3){settings=false;menu=4}
  return
  }
- if(menu===3){settings=true;menu=0;return}
+ if(menu===3)return online.open()
+ if(menu===4){settings=true;menu=0;return}
  mode.selectedIndex=[difficulty,3,4][menu];reset()
 }
 function difficultyStep(d){difficulty=(difficulty+d+3)%3;beep(345)}
 function backStep(){
+ if(online.selecting)return online.back()
  if(slot===0)return goHome()
  randomPick=false;showStep(slot-1);beep(250)
 }
@@ -104,30 +106,35 @@ function cardPosition(j){
  return [304+j%columns*(cardWidth+8),126+Math.floor(j/columns)*75]
 }
 function navigate(d){
+ if(slot===2&&online.selecting&&(online.guest||online.starting))return
  if(slot===2)return changeMap(stage+Math.sign(d))
  const old=cursorIndex(),size=roster.length+1
  selectCard(Math.abs(d)===columns?(old+d+size)%size:old-old%columns+(old%columns+d+columns)%columns)
 }
 function selectCard(index){
+ if(online.selecting&&online.locked)return
  randomPick=index===roster.length
  if(!randomPick)choose(slot,catalog.cardOrder[index])
  else beep(410)
+ if(online.selecting)online.preview()
 }
 function selection(){
  if(slot===2)return stagePicker()
  field(0);rect(0,0,1120,560,'#07081de3')
 
+ const net=online.selecting
  for(const p of fighters){
- const i=p.i,c=side(i),x=i?970:150,id=p.hero.id,unknown=slot===i&&randomPick
+ const i=p.i,c=side(i),x=i?970:150,id=p.hero.id,unknown=slot===i?randomPick:net&&online.peerRandom
+ const ready=net&&(i===slot?online.locked:online.peerLocked)
  g.save();if(i){g.translate(1120,0);g.scale(-1,1)}
  poly(c+'48',0,0,323,0,234,510,0,510);poly(c,318,0,324,0,235,510,229,510)
  for(let j=0;j<48;j++)rect(0,j*11,312-j*1.89,2,c+'26')
  g.restore()
- panel(x-82,34,164,32,c);small(label(i)==='木桩'?'CPU':label(i),x,57,17,ink)
+ panel(x-82,34,164,32,c);small(net?label(i)+(ready?'  READY':i===slot?'  YOU':''):label(i)==='木桩'?'CPU':label(i),x,57,17,ink)
  if(unknown){small('?',x,277,100,gold);txt('随机角色',x,374,32)}
  else{
  const u=(elapsed-confirmedAt)/.6
- const pose=i<slot&&u<1?'taunt':undefined
+ const pose=(net?ready:i<slot)&&u<1?'taunt':undefined
  clip(i?770:0,72,350,275);showcase(p,x,335,id===2||id>=15?1.02:1.18,pose,u);g.restore()
  txt(p.hero.name,x,378,32);txt(p.hero.style,x,405,20,c)
  p.hero.ratings.forEach((rating,r)=>{
@@ -137,11 +144,11 @@ function selection(){
  }
  }
  header('选择格斗家','FIGHTER SELECT')
- const cursor=cursorIndex()
+ const cursor=cursorIndex(),peer=net?(online.peerRandom?roster.length:catalog.cardOrder.indexOf(picks[1-slot])):-1
  for(let j=0;j<=roster.length;j++){
  const [x,y]=cardPosition(j)
- const id=catalog.cardOrder[j],active=j===cursor,locked=slot&&picks[0]===id
- if(active||locked)rect(x-4,y-4,cardWidth+8,cardHeight+8,active?gold:red)
+ const id=catalog.cardOrder[j],active=j===cursor,locked=net?j===peer:slot&&picks[0]===id
+ if(active||locked)rect(x-4,y-4,cardWidth+8,cardHeight+8,active?gold:net?side(1-slot):red)
  rect(x,y,cardWidth,cardHeight,'#131832')
  if(j<roster.length){
  const c=roster[id].color
@@ -150,10 +157,23 @@ function selection(){
  txt(roster[id].name,x+48,y+63,17,white)
  }else{small('?',x+48,y+40,32,gold);txt('随机',x+48,y+63,17)}
  if(locked||active){
+ if(net){
+ for(const i of [0,1])if(i===slot?active:locked){
+ const left=x+(i?55:0)
+ rect(left,y,41,23,side(i));txt(label(i),left+20,y+18,17,ink)
+ }
+ continue
+ }
  if(locked&&active){rect(x+55,y,41,23,blue);txt(label(1),x+75,y+18,16,ink)}
  const tag=locked?'1P':label(slot)
  rect(x,y,41,23,locked?red:side(slot));txt(tag,x+20,y+18,17,ink)
  }
+ }
+ if(net){
+ txt((slot+1)+'P  选择你的角色',560,114,24,side(slot))
+ panel(418,428,284,53,online.locked?side(slot):gold)
+ txt(online.locked?'等待好友确认':'J   确认选择',560,465,26,ink)
+ return footer('WASD  选择      J  确认      双方确认后由房主选择场景')
  }
  txt(slot?'选择对手':'选择你的角色',560,114,24,side(slot))
  panel(418,428,284,53,gold);txt('J   确认选择',560,465,26,ink)
@@ -172,6 +192,7 @@ function stagePicker(){
  if(j!==stage)rect(x,384,170,83,'#09092155')
  txt(stages[j],x+85,489,18,j===stage?ink:white)
  })
+ if(online.selecting&&(online.guest||online.starting))return footer(online.starting?'正在同步对战资源…':'等待房主选择场景')
  footer('K  返回         ◀  A D  切换场景  ▶         J  '+(lab()?'开始练习':'开始对战'))
 }
 function versus(){

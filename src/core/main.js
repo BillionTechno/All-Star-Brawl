@@ -1,6 +1,8 @@
 function frame(now){
  let dt=Math.min(.08,(now-previous)/1000);previous=now
- while(dt>0){let step=Math.min(.008,dt);tick(step);dt-=step}
+ if(online.selecting&&resources.error)online.leave('对战资源加载失败，请检查游戏文件后重新邀请。')
+ if(online.active&&!online.selecting)online.frame(dt)
+ else while(dt>0){let step=Math.min(.008,dt);tick(step);dt-=step}
  const next=phase==='ready'?(slot===2?'stage':'select'):phase
  if(next!==lastPage){
  pageStart=['stage','select','home'].includes(next)&&lastPage?elapsed:-1;lastPage=next

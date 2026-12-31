@@ -39,11 +39,11 @@ function showStep(step){
 }
 function confirmChoice(){
  if(resources.waiting||resources.error)return
+ if(online.selecting)return online.confirm()
  if(book||phase!=='ready'||slot===2)return start()
  if(randomPick)choose(slot,Math.floor(Math.random()*roster.length))
  randomPick=false;confirmedAt=elapsed
  beep(525);showStep(slot+1)
 }
-function changeMap(index){stage=(index+maps.length)%maps.length;resources.stage(stage);beep(365)}
-$('start').onclick=confirmChoice
+function changeMap(index){stage=(index+maps.length)%maps.length;resources.stage(stage);if(online.selecting)online.mapChanged();beep(365)}
 function choose(i,id){picks[i]=(id+roster.length)%roster.length;setup();beep(330)}
