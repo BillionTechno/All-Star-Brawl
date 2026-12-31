@@ -1,0 +1,172 @@
+{
+  "u": {
+    "name": "碎岩波",
+    "damage": 15,
+    "end": 0.62,
+    "count": 3
+  },
+  "i": {
+    "name": "地狱尖刺",
+    "damage": 20,
+    "end": 0.74,
+    "count": 3,
+    "crush": true
+  },
+  "powerU": {
+    "name": "巨岩投掷",
+    "damage": 22,
+    "end": 0.84,
+    "count": 3
+  },
+  "powerI": {
+    "name": "宇宙重炮",
+    "damage": 24,
+    "end": 0.82,
+    "count": 3
+  },
+  "skyU": {
+    "name": "星际冲撞",
+    "damage": 16,
+    "end": 0.46,
+    "count": 3,
+    "airAttack": true
+  },
+  "skyI": {
+    "name": "泰坦坠击",
+    "damage": 20,
+    "end": 0.52,
+    "count": 2,
+    "airAttack": true,
+    "dive": true
+  },
+  "o": {
+    "name": "力量宝石",
+    "damage": 32,
+    "end": 1.21,
+    "count": 6
+  },
+  "front": {
+    "name": "现实宝石",
+    "damage": 34,
+    "end": 1.38,
+    "count": 7
+  },
+  "rear": {
+    "name": "心灵宝石",
+    "damage": 33,
+    "end": 1.24,
+    "count": 6
+  },
+  "max": {
+    "name": "灵魂虹吸",
+    "damage": 45,
+    "end": 2.03,
+    "count": 12,
+    "combo": true
+  },
+  "maxFront": {
+    "name": "空间碾压",
+    "damage": 46,
+    "end": 2.31,
+    "count": 14,
+    "combo": true
+  },
+  "maxBack": {
+    "name": "无限裁决",
+    "damage": 46,
+    "end": 2.22,
+    "count": 13,
+    "combo": true
+  },
+  "fJ": {
+    "name": "泰坦冲拳",
+    "damage": 12,
+    "end": 0.39,
+    "count": 1
+  },
+  "fK": {
+    "name": "肩甲冲撞",
+    "damage": 13,
+    "end": 0.46,
+    "count": 1
+  },
+  "dJ": {
+    "name": "巨力上挑",
+    "damage": 15,
+    "end": 0.55,
+    "count": 1,
+    "lift": 565
+  },
+  "dK": {
+    "name": "震地拳",
+    "damage": 14,
+    "end": 0.52,
+    "count": 1,
+    "crush": true
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "force": 85,
+    "crouch": true
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "count": 1,
+    "force": 85,
+    "crouch": true
+  },
+  "lowJJ": {
+    "name": "蹲拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "force": 200,
+    "lift": 465,
+    "crouch": true
+  },
+  "lowKK": {
+    "name": "蹲腿",
+    "damage": 12,
+    "end": 0.48,
+    "count": 1,
+    "force": 200,
+    "crouch": true
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  }
+}

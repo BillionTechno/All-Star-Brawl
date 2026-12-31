@@ -11,7 +11,10 @@
     "marvel/captain-america",
     "breakers/pielle",
     "breakers/tia",
-    "breakers/condor"
+    "breakers/condor",
+    "marvel/doctor-doom",
+    "marvel/wolverine",
+    "marvel/thanos"
   ],
   "stages": [
     "neon",

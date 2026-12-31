@@ -23,7 +23,7 @@ async function run(channel,input){
  assert.equal(await p.evaluate(()=>slot),0)
  await p.selectOption('#mode',{index:3});await ready()
  await p.evaluate(()=>{choose(0,0);choose(1,1)})
- await press('d','s','j','ArrowDown','ArrowRight')
+ await press('d','d','s','j','ArrowDown','ArrowRight','ArrowRight')
  assert.deepEqual(await p.evaluate(()=>picks),[6,7])
  await press('h','a','h')
  assert(!requests.some(x=>/combat.js|sprites\//.test(x)))
@@ -42,17 +42,35 @@ async function run(channel,input){
  await p.waitForFunction(()=>cv.parentElement.dataset.page==='ready')
  const box=await p.locator('canvas').boundingBox()
  const click=(x,y)=>p.mouse.click(box.x+x*box.width/1120,box.y+y*box.height/560)
- for(const [x,y,id] of [[760,270,9],[460,365,10],[560,365,11]]){
+ for(const [x,y,id] of [[496,307,9],[620,307,10],[744,307,11],[372,382,12],[496,382,13],[620,382,14]]){
  await click(x,y)
  assert.equal(await p.evaluate(()=>picks[0]),id)
  }
- await press('w','d')
+ await press('w','d','d')
  assert.equal(await p.evaluate(()=>picks[0]),8)
  await click(355,158);await click(520,440);await click(455,159);await click(560,440)
  await click(842,412);await click(560,516)
  await p.waitForFunction(()=>phase==='play')
  assert.deepEqual(await p.evaluate(()=>[stage,...picks]),[4,0,1])
  await press('r','j');await p.waitForFunction(()=>fighters[1].hp<100)
+ for(const id of [6,7,8,12,13,14]){
+ await p.evaluate(()=>reset());await ready()
+ await p.evaluate(id=>{
+ choose(0,id);choose(1,0);confirmChoice();confirmChoice();start()
+ },id)
+ await p.waitForFunction(()=>phase==='play')
+ const results=await p.evaluate(()=>{
+ $('energy').selectedIndex=1
+ return fighters[0].hero.supers.map((m,i)=>{
+ practice()
+ const [a,q]=fighters
+ action(a,7,false,0,i)
+ for(let frame=0;a.attack&&frame<500;frame++)tick(.008)
+ return [100-a.mp,a.combo===m.count,100-q.hp===m.damage]
+ })
+ })
+ assert.deepEqual(results,[75,75,75,100,100,100].map(cost=>[cost,true,true]),'supers '+id)
+ }
  await p.locator('#home').click()
  assert(await p.evaluate(()=>!arcade.some(a=>a.full)&&land.filter(Boolean).length===1))
  assert(!requests.some(x=>/^https?:/.test(x)))

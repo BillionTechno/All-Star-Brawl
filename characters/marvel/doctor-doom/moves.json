@@ -1,0 +1,172 @@
+{
+  "u": {
+    "name": "光子射线",
+    "damage": 14,
+    "end": 0.59,
+    "count": 2
+  },
+  "i": {
+    "name": "电弧震荡",
+    "damage": 19,
+    "end": 0.66,
+    "count": 2,
+    "crush": true
+  },
+  "powerU": {
+    "name": "光子散射",
+    "damage": 21,
+    "end": 0.75,
+    "count": 4
+  },
+  "powerI": {
+    "name": "岩石屏障",
+    "damage": 23,
+    "end": 0.94,
+    "count": 5
+  },
+  "skyU": {
+    "name": "空中光束",
+    "damage": 15,
+    "end": 0.43,
+    "count": 2,
+    "airAttack": true
+  },
+  "skyI": {
+    "name": "推进俯冲",
+    "damage": 18,
+    "end": 0.49,
+    "count": 2,
+    "airAttack": true,
+    "dive": true
+  },
+  "o": {
+    "name": "毁灭光炮",
+    "damage": 31,
+    "end": 1.2,
+    "count": 7
+  },
+  "front": {
+    "name": "光子风暴",
+    "damage": 33,
+    "end": 1.32,
+    "count": 8
+  },
+  "rear": {
+    "name": "大地裂变",
+    "damage": 34,
+    "end": 1.58,
+    "count": 9
+  },
+  "max": {
+    "name": "君王制裁",
+    "damage": 44,
+    "end": 1.88,
+    "count": 12,
+    "combo": true
+  },
+  "maxFront": {
+    "name": "末日齐射",
+    "damage": 46,
+    "end": 2.21,
+    "count": 15,
+    "combo": true
+  },
+  "maxBack": {
+    "name": "拉托维利亚之怒",
+    "damage": 45,
+    "end": 2.06,
+    "count": 13,
+    "combo": true
+  },
+  "fJ": {
+    "name": "装甲直拳",
+    "damage": 12,
+    "end": 0.39,
+    "count": 1
+  },
+  "fK": {
+    "name": "推进踢",
+    "damage": 13,
+    "end": 0.46,
+    "count": 1
+  },
+  "dJ": {
+    "name": "升空重踢",
+    "damage": 15,
+    "end": 0.55,
+    "count": 1,
+    "lift": 565
+  },
+  "dK": {
+    "name": "铲地踢",
+    "damage": 14,
+    "end": 0.52,
+    "count": 1,
+    "crush": true
+  },
+  "lowJ": {
+    "name": "蹲拳",
+    "damage": 5,
+    "end": 0.26,
+    "count": 1,
+    "force": 85,
+    "crouch": true
+  },
+  "lowK": {
+    "name": "蹲腿",
+    "damage": 7,
+    "end": 0.31,
+    "count": 1,
+    "force": 85,
+    "crouch": true
+  },
+  "lowJJ": {
+    "name": "蹲拳",
+    "damage": 10,
+    "end": 0.43,
+    "count": 1,
+    "force": 200,
+    "lift": 465,
+    "crouch": true
+  },
+  "lowKK": {
+    "name": "蹲腿",
+    "damage": 12,
+    "end": 0.48,
+    "count": 1,
+    "force": 200,
+    "crouch": true
+  },
+  "airJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  },
+  "airK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  },
+  "diagonalJ": {
+    "name": "跳拳",
+    "damage": 7,
+    "end": 0.32,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  },
+  "diagonalK": {
+    "name": "跳腿",
+    "damage": 10,
+    "end": 0.37,
+    "count": 1,
+    "force": 200,
+    "airAttack": true
+  }
+}

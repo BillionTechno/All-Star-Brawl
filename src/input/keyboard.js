@@ -36,7 +36,7 @@ cv.onclick=e=>{
  }
  for(let j=0;j<=roster.length;j++){
  const [left,top]=cardPosition(j)
- if(x>=left&&x<left+94&&y>=top&&y<top+90)return selectCard(j)
+ if(x>=left&&x<left+cardWidth&&y>=top&&y<top+cardHeight)return selectCard(j)
  }
  if(y>=428&&y<481&&x>412&&x<708)confirmChoice()
  else if(y>510){if(x>720)guide();else backStep()}
@@ -61,14 +61,14 @@ window.onkeydown=e=>{
  if(book&&['ArrowRight','ArrowLeft','KeyA','KeyD'].includes(k)){e.preventDefault();if(!e.repeat)superPage=(superPage+(['ArrowRight','KeyD'].includes(k)?1:2))%3;return}
  if(k==='KeyH'||book){e.preventDefault();if(!e.repeat&&['KeyH','Escape','Enter'].includes(k))guide();return}
  if(phase==='ready'||phase==='home'){
- const d={KeyA:-1,ArrowLeft:-1,KeyD:1,ArrowRight:1,KeyW:-5,ArrowUp:-5,KeyS:5,ArrowDown:5}[k]
+ const d={KeyA:-1,ArrowLeft:-1,KeyD:1,ArrowRight:1,KeyW:-4,ArrowUp:-4,KeyS:4,ArrowDown:4}[k]
  const ok=['KeyJ','Enter','Space'].includes(k),back=k==='KeyK'||k==='Escape'
  if(!d&&!ok&&!back)return
  e.preventDefault();if(e.repeat)return
  if(phase==='home'){
  if(ok)acceptMenu()
  else if(back){settings=false;menu=0}
- else if(Math.abs(d)===5){menu=(menu+4+Math.sign(d))%4;beep(400)}
+ else if(Math.abs(d)===4){menu=(menu+4+Math.sign(d))%4;beep(400)}
  else if(!settings&&menu===0)difficultyStep(d)
  }else if(ok)confirmChoice()
  else if(back)backStep()

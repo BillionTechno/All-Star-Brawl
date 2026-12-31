@@ -96,19 +96,14 @@ function backStep(){
  if(slot===0)return goHome()
  randomPick=false;showStep(slot-1);beep(250)
 }
-// The short last row is centered under the two full rows.
+const cardWidth=116,cardHeight=67
 function cardPosition(j){
- return [313+j%5*100+(j>=10?100:0),126+Math.floor(j/5)*98]
+ return [316+j%4*124,126+Math.floor(j/4)*75]
 }
 function navigate(d){
  if(slot===2)return changeMap(stage+Math.sign(d))
- const old=randomPick?roster.length:picks[slot],row=Math.floor(old/5),width=row===2?3:5
- let index=row*5+(old%5+d+width)%width
- if(Math.abs(d)===5){
- const next=(row+Math.sign(d)+3)%3,col=old%5+(row===2?1:0)
- index=next===2?10+Math.max(0,Math.min(2,col-1)):next*5+col
- }
- selectCard(index)
+ const old=randomPick?roster.length:picks[slot]
+ selectCard(Math.abs(d)===4?(old+d+16)%16:old-old%4+(old%4+d+4)%4)
 }
 function selectCard(index){
  randomPick=index===roster.length
@@ -143,16 +138,16 @@ function selection(){
  for(let j=0;j<=roster.length;j++){
  const [x,y]=cardPosition(j)
  const active=j===cursor,locked=slot&&picks[0]===j
- if(active||locked)rect(x-4,y-4,102,98,active?gold:red)
- rect(x,y,94,90,'#131832')
+ if(active||locked)rect(x-4,y-4,cardWidth+8,cardHeight+8,active?gold:red)
+ rect(x,y,cardWidth,cardHeight,'#131832')
  if(j<roster.length){
  const c=roster[j].color
- rect(x,y,94,65,gradient(y,65,c+'27',c+'86'))
- clip(x,y,94,65);portrait(j,x-16,y+1);g.restore()
- txt(roster[j].name,x+47,y+84,18,white)
- }else{small('?',x+47,y+53,40,gold);txt('随机',x+47,y+84,18)}
+ rect(x,y,cardWidth,46,gradient(y,46,c+'27',c+'86'))
+ clip(x,y,cardWidth,46);g.translate(x+58,y-7);g.scale(.8,.8);portrait(j,-63,0);g.restore()
+ txt(roster[j].name,x+58,y+63,17,white)
+ }else{small('?',x+58,y+40,32,gold);txt('随机',x+58,y+63,17)}
  if(locked||active){
- if(locked&&active){rect(x+53,y,41,23,blue);txt(label(1),x+73,y+18,16,ink)}
+ if(locked&&active){rect(x+75,y,41,23,blue);txt(label(1),x+95,y+18,16,ink)}
  const tag=locked?'1P':label(slot)
  rect(x,y,41,23,locked?red:side(slot));txt(tag,x+20,y+18,17,ink)
  }
