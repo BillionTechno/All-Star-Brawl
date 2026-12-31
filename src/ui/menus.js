@@ -97,17 +97,20 @@ function backStep(){
  randomPick=false;showStep(slot-1);beep(250)
 }
 const columns=5,cardWidth=96,cardHeight=67
+function cursorIndex(){
+ return randomPick?roster.length:catalog.cardOrder.indexOf(picks[slot])
+}
 function cardPosition(j){
  return [304+j%columns*(cardWidth+8),126+Math.floor(j/columns)*75]
 }
 function navigate(d){
  if(slot===2)return changeMap(stage+Math.sign(d))
- const old=randomPick?roster.length:picks[slot],size=roster.length+1
+ const old=cursorIndex(),size=roster.length+1
  selectCard(Math.abs(d)===columns?(old+d+size)%size:old-old%columns+(old%columns+d+columns)%columns)
 }
 function selectCard(index){
  randomPick=index===roster.length
- if(!randomPick)choose(slot,index)
+ if(!randomPick)choose(slot,catalog.cardOrder[index])
  else beep(410)
 }
 function selection(){
@@ -134,17 +137,17 @@ function selection(){
  }
  }
  header('选择格斗家','FIGHTER SELECT')
- const cursor=randomPick?roster.length:picks[slot]
+ const cursor=cursorIndex()
  for(let j=0;j<=roster.length;j++){
  const [x,y]=cardPosition(j)
- const active=j===cursor,locked=slot&&picks[0]===j
+ const id=catalog.cardOrder[j],active=j===cursor,locked=slot&&picks[0]===id
  if(active||locked)rect(x-4,y-4,cardWidth+8,cardHeight+8,active?gold:red)
  rect(x,y,cardWidth,cardHeight,'#131832')
  if(j<roster.length){
- const c=roster[j].color
+ const c=roster[id].color
  rect(x,y,cardWidth,46,gradient(y,46,c+'27',c+'86'))
- clip(x,y,cardWidth,46);g.translate(x+48,y-7);g.scale(.8,.8);portrait(j,-63,0);g.restore()
- txt(roster[j].name,x+48,y+63,17,white)
+ clip(x,y,cardWidth,46);g.translate(x+48,y-7);g.scale(.8,.8);portrait(id,-63,0);g.restore()
+ txt(roster[id].name,x+48,y+63,17,white)
  }else{small('?',x+48,y+40,32,gold);txt('随机',x+48,y+63,17)}
  if(locked||active){
  if(locked&&active){rect(x+55,y,41,23,blue);txt(label(1),x+75,y+18,16,ink)}

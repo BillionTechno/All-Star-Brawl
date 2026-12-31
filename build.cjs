@@ -11,6 +11,13 @@ const order=['core/state','ui/canvas','audio/sound','battle/moves','animation/fi
  'battle/skills','battle/throws','battle/attacks','ai/opponent','core/simulation','ui/menus','ui/manual',
  'ui/hud','animation/render','core/resources','core/match','input/keyboard','core/main']
 const manifest=json('catalog.json')
+const series=new Map()
+manifest.characters.forEach((path,id)=>{
+ const ip=path.split('/')[0]
+ if(!series.has(ip))series.set(ip,[])
+ series.get(ip).push(id)
+})
+const cardOrder=[...series.values()].flat()
 const escapeJSON=data=>JSON.stringify(data).replace(/</g,'\\u003c')
 const template=read('shell.html').replace('CREDITS',()=>read('assets/credits.txt').replace(/&/g,'&amp;').replace(/</g,'&lt;'))
 for(const standalone of [false,true]){
@@ -52,7 +59,7 @@ for(const standalone of [false,true]){
   return {...json(dir+'stage.json'),preview:asset(dir+'preview.png'),layers:sheets(dir+'layers'),
    waterfall:fs.existsSync(path.join(root,dir+'waterfall'))?sheets(dir+'waterfall'):[]}
  }
- const catalog={standalone,characters:manifest.characters.map(character),stages:manifest.stages.map(stage)}
+ const catalog={standalone,cardOrder,characters:manifest.characters.map(character),stages:manifest.stages.map(stage)}
  const fonts='@font-face{font-family:Arc;src:url('+asset('assets/arc.woff2')+')}@font-face{font-family:Press;src:url('+asset('assets/press.ttf')+')}'
  const scripts=order.map(name=>{
   const file='src/'+name+'.js',src=read(file)

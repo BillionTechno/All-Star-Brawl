@@ -23,7 +23,7 @@ async function run(channel,input){
  assert.equal(await p.evaluate(()=>slot),0)
  await p.selectOption('#mode',{index:3});await ready()
  await p.evaluate(()=>{choose(0,0);choose(1,1)})
- await press('d','s','j','ArrowDown','ArrowRight')
+ await press('s','s','j','ArrowDown','ArrowDown')
  assert.deepEqual(await p.evaluate(()=>picks),[6,7])
  await press('h','a','h')
  assert(!requests.some(x=>/combat.js|sprites\//.test(x)))
@@ -42,12 +42,13 @@ async function run(channel,input){
  await p.waitForFunction(()=>cv.parentElement.dataset.page==='ready')
  const box=await p.locator('canvas').boundingBox()
  const click=(x,y)=>p.mouse.click(box.x+x*box.width/1120,box.y+y*box.height/560)
- for(const [x,y,id] of [[768,232,9],[352,307,10],[456,307,11],[560,307,12],[664,307,13],[768,307,14],[352,382,15],[456,382,16],[560,382,17],[664,382,18]]){
- await click(x,y)
+ const order=[0,1,2,3,4,5,15,16,17,18,6,7,8,12,13,14,9,10,11]
+ for(const [index,id] of order.entries()){
+ await click(352+index%5*104,158+Math.floor(index/5)*75)
  assert.equal(await p.evaluate(()=>picks[0]),id)
  }
  await press('w','w')
- assert.equal(await p.evaluate(()=>picks[0]),8)
+ assert.equal(await p.evaluate(()=>picks[0]),17)
  await click(355,158);await click(520,440);await click(455,159);await click(560,440)
  await click(842,412);await click(560,516)
  await p.waitForFunction(()=>phase==='play')
