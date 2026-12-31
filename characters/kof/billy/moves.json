@@ -118,5 +118,30 @@
     "damage": 45,
     "end": 2.18,
     "count": 12
+  },
+  "rear": {
+    "name": "伏地炎蛇棍",
+    "damage": 33,
+    "end": 1.28,
+    "combo": true,
+    "force": 600,
+    "count": 3
+  },
+  "maxFront": {
+    "name": "穿云炎枪",
+    "damage": 44,
+    "end": 1.83,
+    "combo": true,
+    "force": 745,
+    "count": 7
+  },
+  "maxBack": {
+    "name": "飞轮碎岩棍",
+    "damage": 46,
+    "end": 1.75,
+    "combo": true,
+    "crush": true,
+    "force": 385,
+    "count": 8
   }
 }

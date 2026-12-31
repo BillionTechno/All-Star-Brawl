@@ -124,5 +124,32 @@
     "end": 1.95,
     "combo": true,
     "count": 7
+  },
+  "rear": {
+    "name": "崩山肘",
+    "damage": 32,
+    "end": 1.09,
+    "combo": true,
+    "crush": true,
+    "force": 635,
+    "count": 2
+  },
+  "maxFront": {
+    "name": "疾风·三连蹴",
+    "damage": 45,
+    "end": 1.64,
+    "combo": true,
+    "capture": true,
+    "force": 510,
+    "lockAfter": 5,
+    "count": 6
+  },
+  "maxBack": {
+    "name": "地扫·双炎升",
+    "damage": 43,
+    "end": 1.56,
+    "combo": true,
+    "force": 185,
+    "count": 4
   }
 }

@@ -119,5 +119,32 @@
     "end": 1.94,
     "combo": true,
     "count": 8
+  },
+  "rear": {
+    "name": "飞膝雷击",
+    "damage": 32,
+    "end": 1.05,
+    "combo": true,
+    "force": 210,
+    "count": 3
+  },
+  "maxFront": {
+    "name": "迅雷穿心",
+    "damage": 45,
+    "end": 1.72,
+    "combo": true,
+    "capture": true,
+    "force": 560,
+    "lockAfter": 4,
+    "count": 7
+  },
+  "maxBack": {
+    "name": "伏雷破",
+    "damage": 44,
+    "end": 1.43,
+    "combo": true,
+    "crush": true,
+    "force": 765,
+    "count": 2
   }
 }

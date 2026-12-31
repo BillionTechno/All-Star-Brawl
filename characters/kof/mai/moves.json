@@ -133,5 +133,42 @@
     "capture": true,
     "lockAfter": 12,
     "count": 8
+  },
+  "rear": {
+    "name": "飞燕蝶扇",
+    "damage": 31,
+    "end": 1.08,
+    "combo": true,
+    "force": 470,
+    "shot": [
+      19,
+      92,
+      68,
+      15
+    ],
+    "count": 2
+  },
+  "maxFront": {
+    "name": "乱蝶·焰扇",
+    "damage": 44,
+    "end": 1.85,
+    "combo": true,
+    "force": 620,
+    "shot": [
+      50,
+      92,
+      68,
+      15
+    ],
+    "count": 5
+  },
+  "maxBack": {
+    "name": "落樱旋舞",
+    "damage": 45,
+    "end": 1.58,
+    "combo": true,
+    "crush": true,
+    "force": 355,
+    "count": 5
   }
 }
