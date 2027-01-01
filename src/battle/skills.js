@@ -47,7 +47,7 @@ function skillTick(p,q,a){
  const last=a.count-1
  shots.push({p,x:p.x+p.dir*x*z,y:floor+p.y-height*z,v:p.dir*z*speed/period,age:0,period,
  a:{...a,step:last,dmg:strikeDamage(a,last),origin:a}})
- a.fired=a.hit=true;beep(325,.16)
+ a.fired=a.hit=true
  }
  if(step===undefined||a.step===step||invulnerable(q))return
  const locked=a.capture&&a.confirmed&&a.step<a.count-1

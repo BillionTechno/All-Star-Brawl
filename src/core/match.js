@@ -12,6 +12,7 @@ function practice(){
 $('again').onclick=()=>{if(lab()&&phase!=='ready')practice()}
 $('dummy').onchange=()=>{if(lab()&&phase!=='ready')practice()}
 function setup(previousRound){
+ fightAudio.clear()
  fighters=[0,1].map(i=>({i,x:i?828:292,y:0,vy:0,dir:i?-1:1,hp:maxHp,bar:maxHp,mp:previousRound?.[i].mp??25,
  escapeMeter:Math.max(50,previousRound?.[i].escapeMeter??100),escapeReady:0,safeUntil:0,breakable:false,
  stun:0,jumpV:0,jumpSpeed:0,crouch:0,guard:false,push:0,walk:0,attack:null,combo:0,chain:0,ai:0,plan:null,riposte:0,move:0,block:0,dash:0,cool:0,tap:null,queue:null,hero:roster[picks[i]],color:roster[picks[i]].color,turnTime:-5,downTime:-5,skill:0,roll:0,recover:0,evade:0,burst:0,travel:0,land:0,down:0,hitAge:0,buffer:null,total:0,airHits:0,launched:false}))
@@ -23,7 +24,7 @@ function start(){
  if(phase==='end'){reset();return}
  if(phase==='ready'&&!resources.canStart())return
  if(phase==='ready'&&lab())return practice()
- if(phase==='ready'){phase='intro';delay=round===1?3.85:1.1;notice='ROUND  '+round;beep(430)}
+ if(phase==='ready'){phase='intro';delay=round===1?3.85:1.1;notice='ROUND  '+round}
  else if(phase==='play'||phase==='intro'){pausedFrom=phase;phase='pause';held.clear()}
  else if(phase==='pause')phase=pausedFrom
  $('start').textContent=phase==='pause'?'继续对战':'暂停'

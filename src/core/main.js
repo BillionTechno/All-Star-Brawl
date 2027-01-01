@@ -7,6 +7,7 @@ function frame(now){
  if(next!==lastPage){
  pageStart=['stage','select','home'].includes(next)&&lastPage?elapsed:-1;lastPage=next
  }
+ music.update();fightAudio.update()
  draw()
  if(!book&&['stage','select','home'].includes(next))curtain()
  requestAnimationFrame(frame)

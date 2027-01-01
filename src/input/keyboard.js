@@ -23,8 +23,8 @@ cv.onclick=e=>{
  const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*1120/b.width,y=(e.clientY-b.top)*560/b.height
  if(book){if(y>505)guide();else superPage=(superPage+(x>560?1:2))%3;return}
  if(phase==='home'){
- const top=settings?224:191
- if(x>376&&x<744&&y>=top&&y<top+(settings?4:5)*56){menu=Math.floor((y-top)/56);acceptMenu()}
+ const top=191
+ if(x>376&&x<744&&y>=top&&y<top+menuCount()*menuStep()){menu=Math.floor((y-top)/menuStep());acceptMenu()}
  else if(!settings&&!menu&&y>=471&&y<510)difficultyStep(x>560?1:-1)
  return
  }
@@ -53,6 +53,7 @@ $('reset').onclick=mode.onchange=reset
 const keys=[['KeyA','KeyD','KeyW','KeyJ','KeyK','KeyL','KeyU','KeyI','KeyS','KeyO'],['ArrowLeft','ArrowRight','ArrowUp','Digit1','Digit2','Digit3','Digit4','Digit5','ArrowDown','Digit6']]
 const code=e=>e.code.replace('Numpad','Digit')
 window.onkeydown=e=>{
+ if(e.target.type==='range'&&e.code.startsWith('Arrow'))return
  if(!loaded||$('credits').open||$('linkGame').open)return
  if(online.active&&!online.selecting)return online.key(e,true)
  if(online.selecting&&(resources.waiting||resources.error||e.code==='KeyH'))return
@@ -75,7 +76,8 @@ window.onkeydown=e=>{
  if(phase==='home'){
  if(ok)acceptMenu()
  else if(back){settings=false;menu=0}
- else if(Math.abs(d)===columns){const count=settings?4:5;menu=(menu+count+Math.sign(d))%count;beep(400)}
+ else if(Math.abs(d)===columns){const count=menuCount();menu=(menu+count+Math.sign(d))%count;beep(400)}
+ else if(settings&&menu<4)music.adjust(menu,d)
  else if(!settings&&menu===0)difficultyStep(d)
  }else if(ok)confirmChoice()
  else if(back)backStep()
@@ -105,7 +107,7 @@ function pressKey(i,n,k){
  if(n<2){
  const p=fighters[i]
  if(!held.has(keys[i][8])&&!p.roll&&p.tap===k&&elapsed-p.tapped<.23&&p.cool<=0&&!p.stun&&!p.attack&&!p.y){
- p.dash=n?1:-1;p.cool=.51;p.tap=null;beep(240)
+ p.dash=n?1:-1;p.cool=.51;p.tap=null
  }else{p.tap=k;p.tapped=elapsed}
  }
  if(n>=2){

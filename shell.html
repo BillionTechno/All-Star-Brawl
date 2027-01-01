@@ -32,16 +32,31 @@ dialog::backdrop{background:#06081bce}pre{font:14px/1.5 monospace;white-space:pr
 @media(max-width:900px){header h1,footer #tips{display:none}nav{gap:3px}button,select{font-size:14px}}
 #linkGame{width:min(520px,85vw);padding:24px;font:17px/1.6 Arc,sans-serif}
 #linkGame h2{margin:0;color:#ffd450}#linkGame p{margin:12px 0}
-#linkGame textarea{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:10px;background:#080b1c;border:1px solid #535983;color:#ddd;font:13px monospace;resize:vertical}
+#linkGame input,#linkGame textarea{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:10px;background:#080b1c;border:1px solid #535983;color:#ddd;font:13px monospace;resize:vertical}
 #linkGame button,#linkGame select{margin:4px 6px 4px 0}
 #linkGame button:disabled{opacity:.5;cursor:default}
 #linkGame .primary{background:#ffcc45;color:#080b1c}
 #peerStatus,#netStatus{color:#56efff}
 #linkGame small{display:block;color:#babdd6;margin-top:10px}
 body:has(#netStatus:not([hidden])) #second{display:none}
+header{container-type:inline-size}
+@container (max-width:1390px){
+ header h1 em{display:none}
+ header nav{gap:6px}
+}
+@container (max-width:1130px){
+ header h1{display:none}
+ header nav{width:100%;justify-content:center}
+}
+@media(max-height:820px){
+ main{padding:2px 0}
+ header,footer{margin:5px 0}
+}
+nav label{display:flex;align-items:center;gap:4px;font-size:15px}
+nav input[type=range]{accent-color:#ffcc45;width:70px;margin:0}
 </style>
 <main data-page="home"><header><h1>全明星大乱斗 <em>ALL-STAR BRAWL</em></h1>
-<nav><span id="netStatus" hidden></span><button id="home">主菜单</button><button id="full">全屏</button><select id="mode" aria-label="模式"><option>人机 · 普通</option><option>人机 · 简单</option><option>人机 · 困难</option><option>本地双人</option><option>练习模式</option></select><button id="sound">音效关</button><button id="guide">出招表</button><button id="reset">选人</button><button id="start">开始对战</button></nav></header>
+<nav><span id="netStatus" hidden></span><button id="home">主菜单</button><button id="full">全屏</button><select id="mode" aria-label="模式"><option>人机 · 普通</option><option>人机 · 简单</option><option>人机 · 困难</option><option>本地双人</option><option>练习模式</option></select><button id="music">音乐开</button><button id="sound">提示音关</button><label>人声<input id="voiceVolume" type="range"></label><label>打击<input id="hitVolume" type="range"></label><button id="guide">出招表</button><button id="reset">选人</button><button id="start">开始对战</button></nav></header>
 <canvas width="2240" height="1120" aria-label="横版格斗游戏，回车开始，Esc 暂停"></canvas>
 <footer><div class="keys"><strong id="localSide">1P</strong><kbd>A D</kbd>移动 <kbd>W</kbd>跳 <kbd>J</kbd>拳 <kbd>K</kbd>踢 <kbd>后</kbd>格挡 <kbd>L</kbd>闪避/解围 <kbd>U</kbd>25 气 <kbd>I</kbd>40 气 <kbd>O</kbd>超必杀 <kbd>S + O</kbd>MAX</div>
 <div id="tips">J+K 近身投 · T 挑衅 · H 出招表 · Esc 暂停</div>
@@ -50,7 +65,14 @@ body:has(#netStatus:not([hidden])) #second{display:none}
 <h2>好友联机</h2>
 <p id="peerStatus" role="status"></p>
 
-<button class="primary" id="invite">创建邀请</button><button id="join">加入对战</button>
+<div id="rooms">
+<label>联机服务器<input id="relayUrl" value="ws://43.139.29.5:8787" spellcheck="false"></label>
+<input id="relayPass" type="password" maxlength="32" autocomplete="off" placeholder="私人联机口令（32 位，仅本次打开有效）" aria-label="私人联机口令">
+<input id="roomCode" inputmode="numeric" maxlength="6" placeholder="输入好友的六位房间号" aria-label="房间号">
+<button class="primary" id="hostRoom">创建房间</button><button id="joinRoom">加入房间</button>
+<hr>或使用直连<br>
+</div>
+<button id="invite">创建邀请</button><button id="join">加入对战</button>
 <div id="outgoing" hidden><textarea id="localSDP" readonly rows="3" aria-label="发给好友的信息"></textarea><button id="copySDP">复制</button></div>
 <div id="incoming" hidden><textarea id="remoteSDP" rows="4" maxlength="65536" aria-label="好友发来的信息"></textarea><button class="primary" id="applySDP"></button></div>
 <small>仅与信任的好友交换信息，其中可能包含网络地址。请保持页面打开。</small>

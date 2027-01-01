@@ -100,7 +100,7 @@ const resources=(()=>{
   run(()=>scene(n),false)
  }
  function prepare(){
-  return Promise.all([...new Set(picks)].map(character).concat(stages.map((_,i)=>thumb(i)),scene(stage)))
+  return Promise.all([...new Set(picks)].map(character).concat(stages.map((_,i)=>thumb(i)),scene(stage),fightAudio.prepare()))
  }
  function step(n){
   if(home)return

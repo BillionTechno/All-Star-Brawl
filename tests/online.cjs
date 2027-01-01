@@ -13,11 +13,20 @@ async function run(){
     constructor(options){super(options);window.connection=this}
    }
   })
-  await p.goto(pathToFileURL(i?'dist/duel-share.html':'dist/All-Star-Brawl/index.html').href)
+  await p.goto(process.env.GAME_URL||pathToFileURL(i?'dist/duel-share.html':'dist/All-Star-Brawl/index.html').href)
   await p.waitForFunction(()=>loaded)
   for(const key of ['w','w','j'])await p.keyboard.press(key)
   return p
  }))
+ if(process.env.RELAY||process.env.GAME_URL){
+  if(process.env.RELAY)
+  for(const p of [a,b])await p.fill('#relayUrl',process.env.RELAY)
+  if(process.env.GAME_PASS)for(const p of [a,b])await p.fill('#relayPass',process.env.GAME_PASS)
+  await a.click('#hostRoom')
+  await a.waitForFunction(()=>/房间号 [0-9]{6}/.test(document.querySelector('#peerStatus').textContent))
+  await b.fill('#roomCode',(await a.innerText('#peerStatus')).match(/[0-9]{6}/)[0])
+  await b.click('#joinRoom')
+ }else{
  await a.click('#invite')
  await a.keyboard.press('Escape')
  await a.waitForFunction(()=>phase==='home'&&!document.querySelector('#linkGame').open)
@@ -37,6 +46,7 @@ async function run(){
   }
   await to.fill('#remoteSDP',text)
   await to.click('#applySDP')
+ }
  }
  const both=fn=>Promise.all([a,b].map(fn))
  const selection=()=>both(p=>p.waitForFunction(()=>online.selecting&&slot<2&&!resources.waiting))
@@ -110,7 +120,7 @@ async function run(){
  await b.click('#leaveNet')
  await both(p=>p.waitForFunction(()=>phase==='home'&&!online.active&&!mode.hidden))
  assert.deepEqual(errors,[])
- console.log('Chrome / Edge WebRTC OK')
+ console.log('Chrome / Edge online OK')
  }finally{await Promise.all(browsers.map(browser=>browser.close()))}
 }
 run()

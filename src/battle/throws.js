@@ -16,7 +16,7 @@ function grabTick(p,q,a){
  }
  a.holding=true;q.caught=p;q.guard=false;q.attack=null;q.dash=q.crouch=q.jumpV=q.push=q.vy=0
  q.queue=q.buffer=null;q.hitAge=0;q.stun=a.release-a.t+.08
- a.gap=d;a.originX=p.x;beep(240)
+ a.gap=d;a.originX=p.x
  }
  if(!a.holding)return
  const t=Math.min(1,(a.t-a.wind)/(a.release-a.wind))

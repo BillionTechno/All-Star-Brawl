@@ -7,10 +7,18 @@ function output(p,data){
  fs.mkdirSync(path.dirname(file),{recursive:true})
  fs.writeFileSync(file,data)
 }
-const order=['core/state','ui/canvas','audio/sound','battle/moves','animation/fighters','animation/stages',
+const order=['core/state','ui/canvas','audio/sound','audio/fight','battle/moves','animation/fighters','animation/stages',
  'battle/skills','battle/throws','battle/attacks','ai/opponent','core/simulation','ui/menus','ui/manual',
- 'ui/hud','animation/render','core/resources','core/match','input/keyboard','core/online','core/main']
+ 'ui/hud','animation/render','core/resources','core/match','input/keyboard','core/private-link','core/online','core/main']
 const manifest=json('catalog.json')
+const sounds=json('assets/combat/cues.json')
+function bank(name){
+ const cues=sounds[name]
+ if(!cues)return
+ // Inline short effects in both editions so file:// needs no fetch.
+ const file=path.join(root,'assets/combat',path.basename(name)+'.ogg')
+ return {cues,data:fs.readFileSync(file).toString('base64')}
+}
 const series=new Map()
 manifest.characters.forEach((path,id)=>{
  const ip=path.split('/')[0]
@@ -25,9 +33,9 @@ for(const standalone of [false,true]){
  function asset(p){
   const bytes=fs.readFileSync(path.join(root,p))
   if(!standalone){output('All-Star-Brawl/'+p,bytes);return p}
-  const type=p.endsWith('.png')?'image/png':p.endsWith('.woff2')?'font/woff2':'font/ttf'
+  const type=p.endsWith('.ogg')?'audio/ogg':p.endsWith('.png')?'image/png':p.endsWith('.woff2')?'font/woff2':'font/ttf'
   const src='data:'+type+';base64,'+bytes.toString('base64')
-  if(type!=='image/png')return src
+  if(!type.startsWith('image/')&&!type.startsWith('audio/'))return src
   embedded.push('<script type="application/octet-stream" id="'+p+'">'+src+'</script>')
   return p
  }
@@ -51,7 +59,7 @@ for(const standalone of [false,true]){
   const file=dir+'combat.js'
   if(standalone)embedded.push('<script type="application/json" id="'+file+'">'+escapeJSON(clips)+'</script>')
   else output('All-Star-Brawl/'+file,'document.currentScript.clips='+escapeJSON(clips)+';')
-  return {...hero,combos:json(dir+'combos.json'),preview:asset(dir+'preview.png'),poses:json(dir+'preview.json'),
+  return {...hero,voice:bank(name),combos:json(dir+'combos.json'),preview:asset(dir+'preview.png'),poses:json(dir+'preview.json'),
    manual:{moves:basic.map(brief),supers:supers.map(brief)},extraNames,file,pages}
  }
  function stage(name){
@@ -59,7 +67,8 @@ for(const standalone of [false,true]){
   return {...json(dir+'stage.json'),preview:asset(dir+'preview.png'),layers:sheets(dir+'layers'),
    waterfall:fs.existsSync(path.join(root,dir+'waterfall'))?sheets(dir+'waterfall'):[]}
  }
- const catalog={standalone,cardOrder,characters:manifest.characters.map(character),stages:manifest.stages.map(stage)}
+ const music=Array.from({length:41},(_,i)=>asset('assets/bgm/'+String(i+1).padStart(2,'0')+'.ogg'))
+ const catalog={standalone,music,hits:bank('hits'),cardOrder,characters:manifest.characters.map(character),stages:manifest.stages.map(stage)}
  const fonts='@font-face{font-family:Arc;src:url('+asset('assets/arc.woff2')+')}@font-face{font-family:Press;src:url('+asset('assets/press.ttf')+')}'
  const scripts=order.map(name=>{
   const file='src/'+name+'.js',src=read(file)
@@ -70,6 +79,8 @@ for(const standalone of [false,true]){
  const game=embedded.join('\n')+'\n<script>const catalog='+escapeJSON(catalog)+'</script>\n'+scripts.join('\n')
  const html=template.replace('<!-- FONTS -->',()=>fonts).replace('<!-- GAME -->',()=>game)
  const file=standalone?'duel-share.html':'All-Star-Brawl/index.html'
- output(file,html);console.log(file,Buffer.byteLength(html))
+ output(file,html)
+ if(standalone)output('duel-guangzhou.html',html)
+ console.log(file,Buffer.byteLength(html))
 }
 

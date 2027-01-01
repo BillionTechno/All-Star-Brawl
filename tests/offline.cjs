@@ -8,12 +8,24 @@ async function run(channel,input){
  p.on('request',r=>requests.push(r.url()))
  const press=async(...keys)=>{for(const k of keys)await p.keyboard.press(k)}
  const ready=()=>p.waitForFunction(()=>!resources.waiting&&phase==='ready')
+ await p.addInitScript(()=>{
+  window.played=[]
+  const start=AudioBufferSourceNode.prototype.start
+  AudioBufferSourceNode.prototype.start=function(...args){
+   window.played.push([this.buffer,...args.slice(1)])
+   return start.apply(this,args)
+  }
+  window.Audio=class extends Audio{constructor(){super();window.currentMusic=this}}
+ })
  await p.goto(pathToFileURL(path.resolve(input)).href)
  await p.waitForFunction(()=>loaded)
  const single=await p.evaluate(()=>catalog.standalone)
  assert.equal(await p.evaluate(()=>phase),'home')
  assert(!requests.some(x=>/combat.js|sprites\/|stages\/(?!neon)/.test(x)))
- await press('w','j','s','s','j')
+ await press('w')
+ await p.waitForFunction(()=>music.scene==='home'&&currentMusic.currentTime>0)
+ await press('j','s','s','a','s','d','s','j')
+ assert.deepEqual(await p.evaluate(()=>[music.label(2),music.label(3)]),['77%','77%'])
  assert(await p.locator('#credits').isVisible())
  await press('Escape','k','d','j');await ready()
  assert.equal(await p.evaluate(()=>mode.selectedIndex),1)
@@ -36,7 +48,9 @@ async function run(channel,input){
  assert(!requests.some(x=>/stages\/(snow|waterfall|underwater)\/layers/.test(x)))
  }
  await press('j');await p.waitForFunction(()=>phase==='play')
- await press('Escape');assert.equal(await p.evaluate(()=>phase),'pause')
+ await p.waitForFunction(()=>music.scene==='fight'&&currentMusic.currentTime>0)
+ await press('Escape')
+ await p.waitForFunction(()=>phase==='pause'&&currentMusic.paused)
  await press('Escape')
  await p.evaluate(()=>{
  const check=(ok,name)=>{if(!ok)throw Error(name)}
@@ -77,6 +91,17 @@ async function run(channel,input){
  mode.selectedIndex=2;cpu(b,a,.008);check(!b.stun,'hard escape')
  }finally{Math.random=random;mode.selectedIndex=3}
  })
+ await p.waitForFunction(()=>!currentMusic.paused)
+ await p.evaluate(()=>{
+  const first=music.track
+  wins=[1,0];round=2;phase='intro';music.update()
+  if(music.track!==first)throw Error('round restarted music')
+  wins=[1,1];round=3;music.update()
+  if(![26,29,31,39].includes(music.track))throw Error('deciding round')
+  wins=[2,1];phase='result';music.update()
+  if(music.track!==6)throw Error('victory music')
+  phase='end';music.update()
+ })
  await p.selectOption('#mode',{index:4});await ready()
  await p.waitForFunction(()=>cv.parentElement.dataset.page==='ready')
  const box=await p.locator('canvas').boundingBox()
@@ -92,7 +117,21 @@ async function run(channel,input){
  await click(842,412);await click(560,516)
  await p.waitForFunction(()=>phase==='play')
  assert.deepEqual(await p.evaluate(()=>[stage,...picks]),[4,0,1])
+ await p.evaluate(()=>played.length=0)
  await press('r','j');await p.waitForFunction(()=>fighters[1].hp<150)
+ assert.deepEqual(await p.evaluate(()=>played.map(([buf,t,d])=>{
+  const bank=[catalog.hits,roster[0].voice,roster[1].voice].find(b=>b.buffer===buf)
+  return Object.keys(bank.cues).find(key=>bank.cues[key][0]===t&&bank.cues[key][1]===d)
+ })),['空挥拳','拳','轻击0','受击0'])
+ await p.selectOption('#dummy',{index:1})
+ await p.waitForFunction(()=>fighters[1].guard)
+ await p.evaluate(()=>{music.toggle(2);played.length=0})
+ await press('j');await p.waitForFunction(()=>played.length>=2)
+ assert(await p.evaluate(()=>played.length===2&&played.every(([buf])=>buf===catalog.hits.buffer)&&played[1][1]===catalog.hits.cues['格挡'][0]))
+ await p.evaluate(()=>{music.toggle(2);music.toggle(3);practice();played.length=0;action(fighters[0],3)})
+ assert(await p.evaluate(()=>played.length===1&&played[0][0]===roster[0].voice.buffer))
+ await p.evaluate(()=>music.toggle(3))
+ await p.selectOption('#dummy',{index:0})
  for(const id of [0,1,2,3,4,5,6,7,8,12,13,14,15,16,17,18]){
  await p.evaluate(()=>reset());await ready()
  await p.evaluate(id=>{
@@ -100,6 +139,13 @@ async function run(channel,input){
  },id)
  await p.waitForFunction(()=>phase==='play')
  const results=await p.evaluate(()=>{
+ const voice=fighters[0].hero.voice
+ if(voice){
+  if(!voice.buffer||Object.values(voice.cues).some(([t,d])=>t<0||d<=0||t+d>voice.buffer.duration))throw Error('Bad voice bank')
+  played.length=0
+  action(fighters[0],7)
+  if(played[0]?.[0]!==voice.buffer||played[0][1]!==voice.cues.O[0])throw Error('Missing super voice')
+ }
  $('energy').selectedIndex=1
  return fighters[0].hero.supers.map((m,i)=>{
  practice()

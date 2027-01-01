@@ -53,6 +53,8 @@ function curtain(){
  }
 }
 let pageStart=-1,lastPage=''
+const menuStep=()=>settings?45:56
+const menuCount=()=>settings?7:5
 function titleScreen(){
  field(0,elapsed,Math.sin(elapsed*.45))
  rect(0,0,1120,560,gradient(0,560,'#0c0d29cb','#19092d45','#09091ac4'))
@@ -63,18 +65,19 @@ function titleScreen(){
  showcase({hero,i},i?902:183,477,hero.id===6?1.53:1.43)
  }
  logo(122+Math.sin(elapsed*2)*3,.94)
- const opts=settings?['音效    '+(audio?.state==='running'?'开启':'关闭'),'全屏显示','素材署名','返回主菜单']:['街机对战','双人对战','练习模式','好友联机','游戏设置']
- const sub=settings?['SOUND','SCREEN','CREDITS','BACK']:['ARCADE','VERSUS','TRAINING','ONLINE','OPTIONS']
+ const opts=settings?['背景音乐  '+music.label(0),'提示音  '+music.label(1),'人物语音  '+music.label(2),'打击音效  '+music.label(3),'素材署名','全屏显示','返回主菜单']:['街机对战','双人对战','练习模式','好友联机','游戏设置']
+ const sub=settings?['MUSIC','SOUND','VOICE','HITS','CREDITS','SCREEN','BACK']:['ARCADE','VERSUS','TRAINING','ONLINE','OPTIONS']
  for(let i=0;i<opts.length;i++){
- let active=menu===i,y=(settings?224:191)+i*56,x=active?379:389,w=active?362:342
- panel(x,y+5,w,47,active?'#ca382a':'#29284d')
- panel(x,y,w,47,active?gold:'#0c1028f2')
- txt(opts[i],x+49,y+33,25,active?ink:white,'left')
- small(sub[i],x+w-24,y+29,11,active?ink:'#9aabd3','right')
- if(active)txt('▶',x+24+Math.sin(elapsed*7)*3,y+32,22,ink)
+ let active=menu===i,y=191+i*menuStep(),x=active?379:389,w=active?362:342
+ const h=menuStep()-9
+ panel(x,y+5,w,h,active?'#ca382a':'#29284d')
+ panel(x,y,w,h,active?gold:'#0c1028f2')
+ txt(opts[i],x+49,y+h/2+9,settings?22:25,active?ink:white,'left')
+ small(sub[i],x+w-24,y+h/2+5,11,active?ink:'#9aabd3','right')
+ if(active)txt('▶',x+24+Math.sin(elapsed*7)*3,y+h/2+8,22,ink)
  }
  if(!settings&&menu===0)txt('◀   '+['普通','简单','困难'][difficulty]+'   ▶',560,496,20,gold)
- footer(settings?'↑ ↓  选择     J  确认     K  返回':'W S  选择     A D  难度     J  开始     H  出招表')
+ footer(settings?'↑ ↓  选择    ← →  音量    J  开关 / 确认    K  返回':'W S  选择     A D  难度     J  开始     H  出招表')
 }
 function goHome(){
  reset(true);phase='home';menu=0;settings=false;randomPick=false;stage=0
@@ -82,10 +85,10 @@ function goHome(){
 function acceptMenu(){
  beep(610)
  if(settings){
- if(menu===0)$('sound').click()
- if(menu===1)$('full').click()
- if(menu===2)$('credits').showModal()
- if(menu===3){settings=false;menu=4}
+ if(menu<4)music.toggle(menu)
+ if(menu===5)$('full').click()
+ if(menu===4)$('credits').showModal()
+ if(menu===6){settings=false;menu=4}
  return
  }
  if(menu===3)return online.open()

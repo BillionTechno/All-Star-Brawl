@@ -21,6 +21,12 @@ node build.cjs
 
 两个版本都不需要启动服务。构建产物会包含本地素材，分享前请确认素材允许再分发。
 
+## 音量与战斗音效
+
+在「游戏设置」中用上下键选择背景音乐、提示音、人物语音或打击音效，左右键调节音量，J 切换开关。对战顶部的人声和打击滑杆可直接调到静音。浏览器会在本机保存设置。
+
+10 名拳皇角色使用各自的语音。所有角色共用挥空、命中、格挡、投技和必杀终结音效。部分招式按听感配音。每个角色的短音频合并在一份 Ogg 文件中，`assets/combat/cues.json` 按角色目录和动作记录起点与时长，单位为秒。构建时会内嵌这些文件，对战加载时解码所选角色与通用音效。
+
 ## 好友联机
 
 双方使用同一新版文件，分别用 Chrome 或 Edge 打开游戏，进入「好友联机」。新版邀请以 AS2O- 开头，应答以 AS2A- 开头，旧版 ASB1- 信息请重新生成。
@@ -35,7 +41,7 @@ node build.cjs
 
 ## 许可
 
-原创源码采用 [MIT 许可证](./LICENSE)。第三方角色、图片和字体不在该许可范围内。相关署名和许可见[素材说明](./assets/credits.txt)，复用时请核实各项素材的授权范围。
+原创源码采用 [MIT 许可证](./LICENSE)。第三方角色、图片、音频和字体不在该许可范围内。相关署名和许可见[素材说明](./assets/credits.txt)，复用时请核实各项素材的授权范围。
 
 ## 参与开发
 
@@ -67,3 +73,25 @@ node tests/parity.cjs ../work/before-modules.html dist/duel-share.html dist/All-
 offline 在 Chrome 与 Edge 断网检查菜单、输入、资源请求及回收。parity 在 Chrome 使用固定软件画布和相同时间序列，核对截图与战斗状态。
 
 
+
+## 私人联机
+
+运行 `python release.py dist`，把 `dist/duel-share.html` 单独发给好友。双方用新版 Chrome 或 Edge 直接打开同一版本文件，选择好友联机。广州地址已填好，双方粘贴相同的私人口令，房主创建房间，好友在五分钟内输入六位房间号。口令不会打包，关闭页面后需重新输入。手动 WebRTC 直连不经过中继。
+
+管理员在腾讯云终端运行 `cat ~/all-star-brawl/game.key` 查看口令，仅私下交给对方。请勿将口令截图或提交到仓库。泄露时在服务器游戏目录执行 `(umask 077; openssl rand -hex 16 > game.key.new && mv game.key.new game.key) && sudo systemctl restart all-star-brawl`。每次轮换后双方重新输入即可。加密仅覆盖私人中继的游戏消息，连接元数据和 WebSocket 握手仍可见。不要在陌生网页里填口令。
+
+中继每 30 秒累计除回环外的网卡发送字节，包含内网和其他应用。保留今天及之前 31 个 UTC 日期，初次运行包含当前开机以来的发送量。达到 100 或 150 GB 时日志和联机页面提示，达到 180 GB 时断开并停止监听。估算回落后自动恢复。计数文件丢失、损坏或读写失败时也暂停。使用 `cat ~/all-star-brawl/traffic.json` 查看 total 字节和 level，或用 `sudo journalctl -u all-star-brawl -n 20 --no-pager` 排查。服务运行中不代表端口开放。不要删除记录来恢复联机。
+
+这里只停游戏服务，其他网络通信仍可能产生费用。网卡统计与腾讯云出账有差异，重启前最后一段流量可能漏记。以腾讯云控制台为准。
+
+维护时用 `python deploy/bundle_relay.py` 生成 `dist/private-relay.sh`，仅供管理员升级已安装 ws 的 Ubuntu 中继。运行 `node tests/quota.cjs` 和 `node tests/private.cjs` 测试。双浏览器中继测试需设置 RELAY 和 GAME_PASS，使用临时本地测试口令。普通游戏版本更新无需更新服务器。
+
+## 可选网页发布（私人联机不启用）
+
+两位玩家打开同一网址后选择「好友联机」。房主创建房间，另一方在 5 分钟内输入六位房间号。HTTP 测试页面默认连接当前主机的 8787 端口，HTTPS 页面通过同域名 WSS 连接。反向代理配置见 `deploy/nginx.conf`，启用时要保证站点进程仅能读取游戏静态文件，并能访问相应父目录。公开前请核实备案、证书和素材授权。
+
+- 在配置过的发布电脑上运行 `python release.py`，打包成功后自动通过 SSH 发布文件夹版。看到 `Published` 和校验值才算成功。玩家在一局结束后刷新页面，双方保持相同版本。
+- `node build.cjs`、VS Code 保存时构建及 `python release.py dist` 只构建本地文件。更新 `relay.cjs` 仍需单独部署。
+- 本机的 `.env.publish` 仅存放目标 IPv4，移走该文件即可停用自动上传。发布密钥和经控制台核实的主机公钥分别保存在用户目录下的 `.ssh/brawl_publish` 和 `.ssh/brawl_hosts`，不要随游戏分发。
+- 服务器使用 Ubuntu 的 Python 3.11+，将 `deploy/receive.py` 放在 `~/all-star-brawl/`，发布公钥只允许执行 `restrict,command="/usr/bin/python3 -I /home/ubuntu/all-star-brawl/receive.py"`。服务器校验 ZIP 并切换 `web/current`，保留上一个版本。发布期间不要同时执行第二次发布。
+- 设置环境变量 `GAME_URL` 为测试页地址，运行 `node tests/online.cjs` 验证 Chrome 与 Edge 双端对战。可另设 `RELAY` 指定测试用中继地址。

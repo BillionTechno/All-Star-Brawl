@@ -1,8 +1,10 @@
 const online=(()=>{
  const dialog=$('linkGame'),input=$('remoteSDP'),output=$('localSDP')
+ if(location.protocol==='https:')$('relayUrl').value='wss://'+location.host
+ else if(location.protocol==='http:')$('relayUrl').value='ws://'+location.hostname+':8787'
  const status=text=>$('peerStatus').textContent=text
  const controls=[...keys[0],'KeyT']
- let pc,channel,side,playing=false,locked,peerLocked,peerRandom,starting,prepared,peerPrepared,timer,ping,carry=0,oldMode
+ let socket,pc,channel,side,playing=false,locked,peerLocked,peerRandom,starting,prepared,peerPrepared,timer,ping,carry=0,oldMode
  // Replace only exact, repeated SDP fragments. Keep all candidates and browser-specific fields.
  const fragments=[
   'v=0\r\no=- ',' 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\na=extmap-allow-mixed\r\na=msid-semantic: WMS\r\nm=application ',
@@ -37,7 +39,8 @@ const online=(()=>{
   $('incoming').hidden=$('outgoing').hidden=true
   $('invite').hidden=$('join').hidden=false
   $('copySDP').textContent='复制';input.value=output.value=''
-  status(message||'房主创建邀请，好友选择加入对战。')
+  $('rooms').hidden=false;$('roomCode').value=''
+  status(message||'双方使用同一服务器。房主创建房间，好友输入房间号加入。')
   if(!dialog.open)dialog.showModal()
  }
  function leave(message){
@@ -45,6 +48,7 @@ const online=(()=>{
   const old=pc
   pc=channel=null;playing=false
   old?.close()
+  const ws=socket;socket=null;ws?.close()
   if(oldMode!=null){mode.selectedIndex=oldMode;oldMode=null}
   for(const id of ['mode','guide','reset'])$(id).hidden=false
   $('localSide').textContent='1P';$('netStatus').hidden=true
@@ -58,6 +62,56 @@ const online=(()=>{
   try{await navigator.clipboard.writeText(output.value);$('copySDP').textContent='已复制'}
   catch{status('已选中信息，请按 Ctrl+C 复制。')}
  }
+ function room(host){
+  const code=$('roomCode').value.trim()
+  if(!host&&!/^[0-9]{6}$/.test(code))return status('请输入六位数字房间号。')
+  const pass=$('relayPass').value.trim().toLowerCase()
+  if(pass&&!/^[0-9a-f]{32}$/.test(pass))return status('请输入完整的 32 位私人联机口令。')
+  if(pass&&!globalThis.crypto?.subtle)return status('请用浏览器直接打开本地游戏文件。')
+  let ws
+  try{
+   const url=new URL($('relayUrl').value.trim())
+   if(!['ws:','wss:'].includes(url.protocol)||url.username||url.password)throw Error()
+   ws=socket=new WebSocket(url.origin+'/'+(pass?'private':host?'create':code))
+   ws.binaryType='arraybuffer'
+  }catch{return status('请检查服务器地址，应以 ws:// 或 wss:// 开头。')}
+  side=host?0:1
+  $('rooms').hidden=$('invite').hidden=$('join').hidden=true
+  status('正在连接服务器…')
+  timer=setTimeout(()=>leave('服务器连接超时，请检查地址。'),15000)
+  ws.onclose=e=>{if(socket===ws)leave(e.reason||'无法连接服务器，请检查地址和网络。')}
+  ws.onmessage=e=>{
+   if(socket!==ws)return
+   if(!pass){
+    if(String(e.data).startsWith('private:'))return leave('该服务器需要私人联机口令。')
+    return handle(e)
+   }
+   if(typeof e.data!=='string'||!/^private:[0-9a-f]{32}$/.test(e.data))return leave('服务器未启用私人联机，请检查版本。')
+   const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+   ws.send(nonce)
+   ws.link=privateLink(ws,pass,e.data+nonce,false,crypto,data=>{
+    if(socket!==ws)return
+    if(data.startsWith('usage:')){
+     ws.warning=' · 流量已达 '+data.slice(6)+' GB'
+     if(dialog.open&&!channel)status($('peerStatus').textContent+ws.warning)
+    }else if(channel===ws)deliver(ws,data)
+    else handle({data})
+   },()=>{if(socket===ws)leave('联机验证失败，请核对口令。')})
+   ws.onmessage=e=>ws.link.read(e.data)
+   ws.link.send(host?'create':code)
+  }
+  function handle(e){
+   if(socket!==ws)return
+   if(e.data==='ready'){
+    bind(ws)
+   }else if(host&&/^[0-9]{6}$/.test(e.data)){
+    clearTimeout(timer)
+    status('房间号 '+e.data+' · 请好友在 5 分钟内加入'+(ws.warning||''))
+   }
+  }
+ }
+ $('hostRoom').onclick=()=>room(true)
+ $('joinRoom').onclick=()=>room(false)
  function create(host){
   side=host?0:1
   const conn=pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]})
@@ -93,12 +147,14 @@ const online=(()=>{
   $('applySDP').textContent=action;input.focus()
  }
  $('invite').onclick=async()=>{
+  $('rooms').hidden=true
   $('invite').hidden=$('join').hidden=true
   let conn
   try{conn=create(true);await generate(conn)}
   catch{if(!conn||conn===pc)leave('创建失败，请使用支持 WebRTC 的 Chrome 或 Edge。')}
  }
  $('join').onclick=()=>{
+  $('rooms').hidden=true
   $('invite').hidden=$('join').hidden=true
   status('粘贴房主发来的邀请。');incoming('邀请','生成应答')
  }
@@ -125,19 +181,19 @@ const online=(()=>{
   }catch{if(!conn||conn===pc)leave('连接信息无效或已过期，请重新邀请。')}
  }
  function send(...data){
-  if(channel?.readyState==='open')channel.send(JSON.stringify(data))
+  if(channel?.readyState==='open'||channel?.readyState===1)(channel.link||channel).send(JSON.stringify(data))
  }
  function bind(dc){
   channel=dc
   dc.onclose=dc.onerror=()=>{if(channel===dc)leave('好友已离开或连接中断，请重新邀请。')}
-  dc.onopen=()=>{
+  function connected(){
    if(channel!==dc)return
    clearTimeout(timer)
    oldMode=mode.selectedIndex;mode.selectedIndex=3
    for(const id of ['mode','guide','reset'])$(id).hidden=true
    $('localSide').textContent=(side+1)+'P'
    picks=[0,1];stage=0
-   $('netStatus').hidden=false;$('netStatus').textContent='好友联机'
+   $('netStatus').hidden=false;$('netStatus').textContent='好友联机'+(dc.warning||'')
    ping=Date.now()
    timer=setInterval(()=>{
     if(Date.now()-ping>15000)return leave('好友连接超时，请重新邀请。')
@@ -145,13 +201,15 @@ const online=(()=>{
    },2000)
    lobby()
   }
-  dc.onmessage=e=>{
-   if(channel!==dc)return
-   try{
-    if(typeof e.data!=='string'||e.data.length>256)throw Error()
-    receive(...JSON.parse(e.data))
-   }catch{leave('联机数据异常，请确认双方游戏版本相同。')}
-  }
+  if(dc===socket)connected();else dc.onopen=connected
+  if(!dc.link)dc.onmessage=e=>deliver(dc,e.data)
+ }
+ function deliver(dc,data){
+  if(channel!==dc)return
+  try{
+   if(typeof data!=='string'||data.length>256)throw Error()
+   receive(...JSON.parse(data))
+  }catch{leave('联机数据异常，请确认双方游戏版本相同。')}
  }
  function lobby(){
   playing=locked=peerLocked=peerRandom=starting=prepared=peerPrepared=false
@@ -220,7 +278,7 @@ const online=(()=>{
  function receive(type,a,b,c){
   if(type==='ping'&&Number.isFinite(a))return send('pong',a)
   if(type==='pong'&&Number.isFinite(a)){
-   ping=Date.now();$('netStatus').textContent='联机 '+Math.max(0,ping-a)+' ms';return
+   ping=Date.now();$('netStatus').textContent='联机 '+Math.max(0,ping-a)+' ms'+(socket?.warning||'');return
   }
   if(!playing){
    if(slot!==2&&!peerLocked&&(type==='pick'||type==='ready')&&Number.isInteger(a)&&roster[a]){

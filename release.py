@@ -21,5 +21,25 @@ with TemporaryDirectory() as folder:
         else:
             shutil.copy2(path, out/name)
     # Preserve the old single-file entry point as well.
-    shutil.copy2(stage/"duel-share.html", out/"duel.html")
+    for alias in ("duel.html", "duel-guangzhou.html"):
+        shutil.copy2(stage/"duel-share.html", out/alias)
 print(out)
+
+# Only the configured release workstation publishes. Custom output folders stay local.
+config = root / ".env.publish"
+if len(sys.argv) == 1 and config.is_file():
+    import hashlib, ipaddress
+    host = str(ipaddress.IPv4Address(config.read_text(encoding="utf8").strip()))
+    ssh = Path.home() / ".ssh"
+    with (out/"All-Star-Brawl.zip").open("rb") as package:
+        digest = hashlib.sha256(package.read()).hexdigest()
+        package.seek(0)
+        result = subprocess.run([
+            "ssh", "-T", "-oBatchMode=yes", "-oIdentitiesOnly=yes",
+            "-oStrictHostKeyChecking=yes", "-oConnectTimeout=12",
+            "-oUserKnownHostsFile="+(ssh/"brawl_hosts").as_posix(),
+            "-i", str(ssh/"brawl_publish"), "ubuntu@"+host, "publish"
+        ], stdin=package, stdout=subprocess.PIPE, check=True, timeout=600)
+    if result.stdout.strip() != b"Published "+digest.encode():
+        sys.exit("Server did not confirm this build")
+    print("Published", digest)

@@ -22,7 +22,7 @@ function normal(p,n,prev){
  if(type==='追斩'){a.repeat=true;a.force=40}
  if(type==='硬直'||type==='麻痹')a.force=75
  if(type==='震退')a.force=780
- p.skill=.95;p.title=name;beep(460,.15)
+ p.skill=.95;p.title=name
  }
  if(seq.length===3){
  const [impact,frames]=arcade[p.hero.id].clips[n===3?'jjj':'kkk']
@@ -32,13 +32,19 @@ function normal(p,n,prev){
  return a
 }
 function action(p,n,low=false,axis=0,slot=0){
+ const before=p.attack
+ const consumed=tryAction(p,n,low,axis,slot)
+ if(p.attack&&p.attack!==before)fightAudio.attack(p)
+ return consumed
+}
+function tryAction(p,n,low,axis,slot){
  low=low&&!p.y
  if(p.stun>0||p.roll>0||p.down>0||p.caught)return false
  if(n>=14)return extraAction(p,n)
  if(n===5){
  if(!p.attack&&!p.y&&p.recover<=0){
  let k=keys[p.i];p.evade=(Number(held.has(k[1]))-Number(held.has(k[0])))||p.dir
- p.roll=.41;p.recover=1.12;p.guard=false;p.dash=0;p.turnTime=-5;beep(450,.14)
+ p.roll=.41;p.recover=1.12;p.guard=false;p.dash=0;p.turnTime=-5
  }
  return true
  }
@@ -94,9 +100,9 @@ function action(p,n,low=false,axis=0,slot=0){
  m.chase=chase
  if(n===7&&confirmed){rival.stun=Math.max(rival.stun,m.wind+.07);rival.push*=.32}
  }
- if(n>=8){p.skill=.78;p.title=p.attack.name;beep(270+n*16)}
+ if(n>=8){p.skill=.78;p.title=p.attack.name}
 
- if(n===7){p.title=p.attack.name;p.skill=p.attack.end+.28;flash=.12;freeze=p.attack.max?.19:.12;beep(p.attack.max?970:740,.31)}
+ if(n===7){p.title=p.attack.name;p.skill=p.attack.end+.28;flash=.12;freeze=p.attack.max?.19:.12}
  return true
 }
 function gain(p,n){
@@ -135,12 +141,12 @@ function separateFighters(p,perfect,automatic){
  shots=shots.filter(s=>s.p!==q)
  p.title=automatic?'连击保护':perfect?'完美解围':'解围';p.skill=.75
  p.burst=.24;p.impact={x:p.x,y:floor+p.y-90,c:perfect?gold:'#60e5ff',power:perfect?2.4:1.8}
- freeze=perfect?.13:.075;shake=perfect?16:10;beep(perfect?920:530,.23)
+ freeze=perfect?.13:.075;shake=perfect?16:10
 }
 function hit(p,q,a,x,y){
  if(invulnerable(q)||q.caught&&q.caught!==p)return
  if(q.attack?.web&&q.attack.t>=.05&&q.attack.t<.56&&!a.grab&&a.n!==7){
- q.title='蛛网盾 · 拦截';q.skill=.4;freeze=.045;beep(550);return
+ q.title='蛛网盾 · 拦截';q.skill=.4;freeze=.045;return
  }
  if(q.attack?.holding){p.caught=null;p.spin=0;p.stun=.12}
  const ult=a.n===7,final=ult&&a.step===a.count-1
@@ -156,6 +162,7 @@ function hit(p,q,a,x,y){
  if(!block&&a.counter&&!ult){p.title='反击';p.skill=.55}
  if(!block){a.confirmed=true;if(a.origin)a.origin.confirmed=true}
  q.hp=Math.max(lab()?1:0,q.hp-damage)
+ fightAudio.impact(q,a,block,final,count)
  if(!block){
  p.total=(count>1?p.total:0)+damage
  q.escapeMeter=Math.min(100,q.escapeMeter+(count>=10?12:count>=6?8:4))
@@ -200,15 +207,6 @@ function hit(p,q,a,x,y){
  freeze=block?.04:a.frames&&a.step<a.count-1?.033:ult?(final?.17:.043):a.dmg>=11?.094:.065
  shake=block?3:final?23:a.dmg>=11?12:7
  q.burst=.24;q.impact={x,y,c:block?'#aaffff':p.color,power:block?.5:final?1.8:a.dmg>=11?1.2:.84}
- if(!block)beep(final?95:120,final?.33:.18)
  if(!block&&count>=15&&q.hp&&(!ult||final))separateFighters(q,false,true)
- beep(block?580:165,.13)
- if(audio?.state==='running'){
- const length=final?.24:block?.05:.105
- const buf=audio.createBuffer(1,Math.floor(audio.sampleRate*length),audio.sampleRate),data=buf.getChannelData(0)
- for(let i=0;i<data.length;i++)data[i]=(Math.random()-.5)*(1-i/data.length)**3
- const noise=audio.createBufferSource(),filter=audio.createBiquadFilter()
- filter.frequency.value=block?4000:final?940:1700;noise.buffer=buf;noise.connect(filter).connect(audio.destination);noise.start()
- }
  for(let i=0;i<(final?54:22);i++)fx.push({x,y,vx:Math.random()*740-370,vy:Math.random()*640-320,life:.12+Math.random()*.18,color:block?'#90fafe':i%2?p.color:white})
 }

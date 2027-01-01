@@ -6,3 +6,7 @@ __pycache__/
 !.env.example
 .DS_Store
 Thumbs.db
+
+/game.key
+/traffic.json
+/traffic.json.tmp

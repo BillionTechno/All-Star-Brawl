@@ -70,7 +70,7 @@ function tick(dt){
  if(!p.y&&!p.attack&&!p.roll&&(p.walk||p.dash))p.travel+=Math.abs(p.x-p.strideStart)
  }
  for(let s of shots)tickShot(s,dt)
- for(let s of shots)for(let z of shots)if(!s.dead&&!z.dead&&s.p!==z.p&&Math.abs(s.x-z.x)<45){if(s.a.n!==7||z.a.n===7)s.dead=true;if(z.a.n!==7||s.a.n===7)z.dead=true;beep(255)}
+ for(let s of shots)for(let z of shots)if(!s.dead&&!z.dead&&s.p!==z.p&&Math.abs(s.x-z.x)<45){if(s.a.n!==7||z.a.n===7)s.dead=true;if(z.a.n!==7||s.a.n===7)z.dead=true}
  shots=shots.filter(s=>!s.dead&&s.x>-60&&s.x<1180)
  for(let f of fx){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt}
  fx=fx.filter(f=>f.life>0)
@@ -78,6 +78,6 @@ function tick(dt){
  for(let p of fighters)if(!p.hp){p.hitAge=0;p.guard=false;p.roll=0};phase='result';delay=2.35;notice=a.hp===b.hp?'DRAW':clock?'K.O.':'TIME UP'
  if(a.hp!==b.hp)wins[a.hp>b.hp?0:1]++
  for(const p of fighters){p.spin=0;p.caught=null;p.attack=null;p.skill=0}
- shake=0;held.clear();beep(95,.5)
+ shake=0;held.clear()
  }
 }
